@@ -1,0 +1,100 @@
+{
+  "title": "Mrrobotcode | José Mercedes, desarrollador backend",
+  "description": "Portafolio de José Mercedes, desarrollador backend de República Dominicana. Proyectos, experiencia y contacto.",
+  "name": "Mrrobotcode",
+  "portraitAlt": "José Mercedes, Mrrobotcode",
+  "skip": "Saltar al contenido",
+  "nav": [
+    "Sobre mí",
+    "Experiencia",
+    "Proyectos",
+    "Habilidades",
+    "Certificaciones",
+    "Contacto"
+  ],
+  "menu": "Abrir menú",
+  "closeMenu": "Cerrar menú",
+  "navigation": "Navegación principal",
+  "theme": "Tema",
+  "themeOptions": [
+    "Claro",
+    "Oscuro",
+    "Sistema"
+  ],
+  "language": "Idioma",
+  "languageSwitch": "Cambiar a inglés",
+  "hello": "Hey, soy",
+  "alias": "mrrobotcode",
+  "role": "Backend",
+  "heroDescription": "Desarrollador especializado en crear soluciones innovadoras con tecnologías modernas.",
+  "location": "República Dominicana",
+  "available": "Disponible para trabajar",
+  "cv": "Descargar CV",
+  "terminalTitle": "Windows PowerShell",
+  "terminalSystem": "Microsoft Windows [Version 10.0.19044.1234]",
+  "terminalCopyright": "(c) Microsoft Corporation. Todos los derechos reservados.",
+  "terminalCommand": "sobre_mi.exe",
+  "about": [
+    "Me llamo José Mercedes, tengo 18 años, soy un chico sencillo, lleno de aspiraciones por cumplir y con muchas ganas de aprender y crecer tanto como persona y desarrollador.",
+    "Me ha encantado la programación desde pequeño, y desde entonces he estado anhelando en convertirme en un gran desarrollador, y aunque aún me falta mucho por aprender, cada día me esfuerzo por mejorar mis habilidades y conocimientos.",
+    "Me considero una persona autodidacta y mi objetivo es seguir desarrollando proyectos innovadores que puedan tener un impacto en donde me encuentre."
+  ],
+  "sectionSubtitles": [
+    "Mi trayectoria profesional",
+    "Trabajos recientes",
+    "Tecnologías con las que trabajo",
+    "Cursos y certificados obtenidos"
+  ],
+  "viewCompany": "Ver empresa",
+  "openGallery": "Ampliar galería",
+  "demo": "Abrir proyecto",
+  "repository": "Ver repositorio en GitHub",
+  "gallery": "Galería de imágenes",
+  "close": "Cerrar",
+  "previous": "Imagen anterior",
+  "next": "Imagen siguiente",
+  "image": "Imagen",
+  "of": "de",
+  "filters": [
+    "Todas",
+    "Frontend",
+    "Backend",
+    "Otros"
+  ],
+  "filterLabel": "Filtrar habilidades",
+  "skillsResult": "habilidades visibles",
+  "certificateView": "Ver certificado",
+  "contactHeading": "¿Tienes un proyecto en mente?",
+  "contactAccent": "¡Hablemos!",
+  "contactIntro": "Hablemos sobre cómo puedo ayudarte a hacerlo realidad.",
+  "emailLabel": "Correo electrónico",
+  "socialHeading": "Redes",
+  "explore": "Explorar",
+  "credit": "Inspired by",
+  "creditName": "midudev",
+  "form": {
+    "labels": [
+      "Nombre",
+      "Correo electrónico",
+      "Asunto",
+      "Mensaje"
+    ],
+    "placeholders": [
+      "Tu nombre",
+      "tu@email.com",
+      "¿De qué quieres hablar?",
+      "Cuéntame sobre tu proyecto"
+    ],
+    "submit": "Enviar mensaje",
+    "sending": "Enviando…",
+    "success": "¡Mensaje enviado exitosamente!",
+    "error": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo. También puedes escribirme por correo.",
+    "retry": "Reintentar envío",
+    "required": "Completa este campo.",
+    "invalidEmail": "Introduce un correo válido.",
+    "wait": "Espera 30 segundos antes de enviar otro mensaje.",
+    "unavailable": "El formulario no está disponible ahora. Escríbeme al correo que aparece aquí.",
+    "requiredHint": "Todos los campos son obligatorios.",
+    "noScript": "Para enviar el formulario, activa JavaScript o escríbeme por correo."
+  }
+}

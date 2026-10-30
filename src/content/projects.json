@@ -1,0 +1,119 @@
+[
+  {
+    "id": "pharmacy",
+    "order": 0,
+    "title": {
+      "es": "Sistema de Farmacia",
+      "en": "Pharmacy System"
+    },
+    "description": {
+      "es": "Módulos de Ventas, Facturación e Inventario y automatiza los reportes.",
+      "en": "Sales, Billing and Inventory modules and automates reports."
+    },
+    "images": [
+      "farmacia_image_one.png",
+      "farmacia_image_two.png",
+      "farmacia_image_three.png",
+      "farmacia_image_four.png",
+      "farmacia_image_five.png",
+      "farmacia_image_six.png",
+      "farmacia_image_seven.png",
+      "farmacia_image_eight.png",
+      "farmacia_image_nine.png",
+      "farmacia_image_ten.png",
+      "farmacia_image_eleven.png"
+    ],
+    "tech": [
+      "csharp",
+      "dotnet",
+      "sqlserver",
+      "visualstudio"
+    ]
+  },
+  {
+    "id": "barbershop",
+    "order": 1,
+    "title": {
+      "es": "App Web de Barbería",
+      "en": "Barbershop Web App"
+    },
+    "description": {
+      "es": "Automatiza las reservas, un dashboard con reportes y valoraciones.",
+      "en": "Automates reservations, a dashboard with reports and ratings."
+    },
+    "images": [
+      "baberia_image_one.jpeg",
+      "baberia_image_two.jpeg",
+      "baberia_image_three.jpeg",
+      "baberia_image_four.jpeg",
+      "baberia_image_five.jpeg",
+      "baberia_image_six.jpeg",
+      "baberia_image_seven.jpeg",
+      "baberia_image_eight.jpeg",
+      "baberia_image_nine.jpeg",
+      "baberia_image_ten.jpeg",
+      "baberia_image_eleven.jpeg",
+      "baberia_image_twelve.jpeg"
+    ],
+    "tech": [
+      "html",
+      "css",
+      "javascript",
+      "express",
+      "mysql"
+    ]
+  },
+  {
+    "id": "admissions",
+    "order": 2,
+    "title": {
+      "es": "Sistema de Admisiones",
+      "en": "Admissions System"
+    },
+    "description": {
+      "es": "Plataforma para gestionar admisiones y administración escolar.",
+      "en": "Platform for managing admissions and school administration."
+    },
+    "images": [
+      "admisiones_image_one.png",
+      "admisiones_image_two.png",
+      "admisiones_image_three.png",
+      "admisiones_image_four.png",
+      "admisiones_image_five.png",
+      "admisiones_image_six.png",
+      "admisiones_image_seven.png",
+      "admisiones_image_eight.png",
+      "admisiones_image_nine.png"
+    ],
+    "tech": [
+      "html",
+      "tailwind",
+      "javascript",
+      "express",
+      "supabase"
+    ]
+  },
+  {
+    "id": "remove-background",
+    "order": 3,
+    "title": {
+      "es": "Remove Background App",
+      "en": "Remove Background App"
+    },
+    "description": {
+      "es": "Elimina el fondo de imágenes, utilizando la API de Removebg.",
+      "en": "Removes background from images using the Removebg API."
+    },
+    "images": [
+      "removegb-picture_one.png"
+    ],
+    "tech": [
+      "html",
+      "css",
+      "javascript",
+      "express"
+    ],
+    "demo": "https://removebg-mrrobotcode.netlify.app/",
+    "repository": "https://github.com/Mrrobotcode/Remove-Backgroung-App"
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "cementos-progreso",
+    "order": 0,
+    "company": {
+      "es": "Cementos Progreso",
+      "en": "Cementos Progreso"
+    },
+    "role": {
+      "es": "Becario de IT",
+      "en": "IT Intern"
+    },
+    "description": {
+      "es": "En mi pasantía trabajé principalmente dando soporte técnico. Ayudé con mantenimiento de computadoras, instalación y configuración de sistemas operativos y programas, apoyo en redes, solución de problemas y asistencia a usuarios cuando tenían inconvenientes con sus equipos.",
+      "en": "In my internship, I mainly worked in technical support. I helped with computer maintenance, installation and configuration of operating systems and software, network support, troubleshooting, and assisting users when they had issues with their devices."
+    },
+    "start": "2026-02",
+    "end": "2026-04",
+    "dateLabel": {
+      "es": "Feb 2026 - Abr 2026",
+      "en": "Feb 2026 - Apr 2026"
+    },
+    "logo": "logo_cemento_progreso.png",
+    "tech": [],
+    "needsConfirmation": true
+  }
+]

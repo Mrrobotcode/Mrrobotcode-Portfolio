@@ -1,0 +1,100 @@
+{
+  "title": "Mrrobotcode | José Mercedes, backend developer",
+  "description": "Portfolio of José Mercedes, a backend developer from the Dominican Republic. Projects, experience and contact.",
+  "name": "Mrrobotcode",
+  "portraitAlt": "José Mercedes, Mrrobotcode",
+  "skip": "Skip to content",
+  "nav": [
+    "About me",
+    "Experience",
+    "Projects",
+    "Skills",
+    "Certifications",
+    "Contact"
+  ],
+  "menu": "Open menu",
+  "closeMenu": "Close menu",
+  "navigation": "Main navigation",
+  "theme": "Theme",
+  "themeOptions": [
+    "Light",
+    "Dark",
+    "System"
+  ],
+  "language": "Language",
+  "languageSwitch": "Switch to Spanish",
+  "hello": "Hey, I’m",
+  "alias": "mrrobotcode",
+  "role": "Backend",
+  "heroDescription": "Developer focused on creating innovative solutions with modern technologies.",
+  "location": "Dominican Republic",
+  "available": "Available for work",
+  "cv": "Download CV",
+  "terminalTitle": "Windows PowerShell",
+  "terminalSystem": "Microsoft Windows [Version 10.0.19044.1234]",
+  "terminalCopyright": "(c) Microsoft Corporation. All rights reserved.",
+  "terminalCommand": "about_me.exe",
+  "about": [
+    "My name is José Mercedes, I'm 18 years old, I'm a simple guy, full of aspirations to fulfill and eager to learn and grow both as a person and as a developer.",
+    "I've loved programming since I was a kid, and since then I've been longing to become a great developer, and although I still have a lot to learn, every day I strive to improve my skills and knowledge.",
+    "I consider myself a self-taught person and my goal is to continue developing innovative projects that can have an impact wherever I find myself."
+  ],
+  "sectionSubtitles": [
+    "My professional journey",
+    "Recent work",
+    "Technologies I work with",
+    "Courses and certificates obtained"
+  ],
+  "viewCompany": "View company",
+  "openGallery": "Open gallery",
+  "demo": "Open project",
+  "repository": "View GitHub repository",
+  "gallery": "Image gallery",
+  "close": "Close",
+  "previous": "Previous image",
+  "next": "Next image",
+  "image": "Image",
+  "of": "of",
+  "filters": [
+    "All",
+    "Frontend",
+    "Backend",
+    "Other"
+  ],
+  "filterLabel": "Filter skills",
+  "skillsResult": "skills shown",
+  "certificateView": "View certificate",
+  "contactHeading": "Have a project in mind?",
+  "contactAccent": "Let’s talk!",
+  "contactIntro": "Let's talk about how I can help you make it happen.",
+  "emailLabel": "Email",
+  "socialHeading": "Elsewhere",
+  "explore": "Explore",
+  "credit": "Inspired by",
+  "creditName": "midudev",
+  "form": {
+    "labels": [
+      "Name",
+      "Email",
+      "Subject",
+      "Message"
+    ],
+    "placeholders": [
+      "Your name",
+      "your@email.com",
+      "What do you want to talk about?",
+      "Tell me about your project"
+    ],
+    "submit": "Send message",
+    "sending": "Sending…",
+    "success": "Message sent successfully!",
+    "error": "Could not send. Check your connection and try again. You can also email me directly.",
+    "retry": "Try again",
+    "required": "Please fill out this field.",
+    "invalidEmail": "Enter a valid email address.",
+    "wait": "Wait 30 seconds before sending another message.",
+    "unavailable": "The form is currently unavailable. Please use the email address shown here.",
+    "requiredHint": "All fields are required.",
+    "noScript": "Enable JavaScript to send the form, or email me directly."
+  }
+}

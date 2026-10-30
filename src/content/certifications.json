@@ -1,0 +1,22 @@
+[
+  {
+    "id": "aprende-sql",
+    "order": 0,
+    "title": {
+      "es": "Aprende SQL",
+      "en": "Learn SQL"
+    },
+    "issuer": {
+      "es": "Midudev (Miguel Ángel Durán)",
+      "en": "Midudev (Miguel Ángel Durán)"
+    },
+    "date": "2026-09",
+    "dateLabel": {
+      "es": "Septiembre 2026",
+      "en": "September 2026"
+    },
+    "image": "certificates/certificate-AprendeSQL.png",
+    "url": "https://www.aprendesql.dev/certificado/1afc2951-c29e-465a-9986-8fd17cbe892e",
+    "needsConfirmation": true
+  }
+]

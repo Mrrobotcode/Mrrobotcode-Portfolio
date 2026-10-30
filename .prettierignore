@@ -1,0 +1,6 @@
+legacy/
+dist/
+node_modules/
+.astro/
+docs/redesign-brief.md
+docs/qa/

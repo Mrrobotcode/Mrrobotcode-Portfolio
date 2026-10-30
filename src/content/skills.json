@@ -1,0 +1,212 @@
+[
+  {
+    "id": "html",
+    "name": {
+      "es": "HTML",
+      "en": "HTML"
+    },
+    "icon": "devicon-plain:html5",
+    "category": "frontend",
+    "order": 0
+  },
+  {
+    "id": "css",
+    "name": {
+      "es": "CSS",
+      "en": "CSS"
+    },
+    "icon": "devicon-plain:css3",
+    "category": "frontend",
+    "order": 1
+  },
+  {
+    "id": "javascript",
+    "name": {
+      "es": "JavaScript",
+      "en": "JavaScript"
+    },
+    "icon": "devicon-plain:javascript",
+    "category": "frontend",
+    "order": 2
+  },
+  {
+    "id": "tailwind",
+    "name": {
+      "es": "Tailwind CSS",
+      "en": "Tailwind CSS"
+    },
+    "icon": "simple-icons:tailwindcss",
+    "category": "frontend",
+    "order": 3
+  },
+  {
+    "id": "bootstrap",
+    "name": {
+      "es": "Bootstrap",
+      "en": "Bootstrap"
+    },
+    "icon": "devicon-plain:bootstrap",
+    "category": "frontend",
+    "order": 4
+  },
+  {
+    "id": "figma",
+    "name": {
+      "es": "Figma",
+      "en": "Figma"
+    },
+    "icon": "devicon-plain:figma",
+    "category": "frontend",
+    "order": 5
+  },
+  {
+    "id": "csharp",
+    "name": {
+      "es": "C#",
+      "en": "C#"
+    },
+    "icon": "devicon-plain:csharp",
+    "category": "backend",
+    "order": 0
+  },
+  {
+    "id": "dotnet",
+    "name": {
+      "es": ".NET",
+      "en": ".NET"
+    },
+    "icon": "devicon-plain:dot-net",
+    "category": "backend",
+    "order": 1
+  },
+  {
+    "id": "node",
+    "name": {
+      "es": "Node.js",
+      "en": "Node.js"
+    },
+    "icon": "devicon-plain:nodejs",
+    "category": "backend",
+    "order": 2
+  },
+  {
+    "id": "express",
+    "name": {
+      "es": "Express.js",
+      "en": "Express.js"
+    },
+    "icon": "simple-icons:express",
+    "category": "backend",
+    "order": 3
+  },
+  {
+    "id": "sql",
+    "name": {
+      "es": "SQL",
+      "en": "SQL"
+    },
+    "icon": "devicon-plain:azuresqldatabase",
+    "category": "backend",
+    "order": 4
+  },
+  {
+    "id": "mysql",
+    "name": {
+      "es": "MySQL",
+      "en": "MySQL"
+    },
+    "icon": "devicon-plain:mysql",
+    "category": "backend",
+    "order": 5
+  },
+  {
+    "id": "sqlserver",
+    "name": {
+      "es": "SQL Server",
+      "en": "SQL Server"
+    },
+    "icon": "devicon-plain:microsoftsqlserver",
+    "category": "backend",
+    "order": 6
+  },
+  {
+    "id": "postgresql",
+    "name": {
+      "es": "PostgreSQL",
+      "en": "PostgreSQL"
+    },
+    "icon": "devicon-plain:postgresql",
+    "category": "backend",
+    "order": 7
+  },
+  {
+    "id": "supabase",
+    "name": {
+      "es": "Supabase",
+      "en": "Supabase"
+    },
+    "icon": "devicon-plain:supabase",
+    "category": "backend",
+    "order": 8
+  },
+  {
+    "id": "apache",
+    "name": {
+      "es": "Apache",
+      "en": "Apache"
+    },
+    "icon": "devicon-plain:apache",
+    "category": "others",
+    "order": 0
+  },
+  {
+    "id": "docker",
+    "name": {
+      "es": "Docker",
+      "en": "Docker"
+    },
+    "icon": "devicon-plain:docker",
+    "category": "others",
+    "order": 1
+  },
+  {
+    "id": "netlify",
+    "name": {
+      "es": "Netlify",
+      "en": "Netlify"
+    },
+    "icon": "devicon-plain:netlify",
+    "category": "others",
+    "order": 2
+  },
+  {
+    "id": "git",
+    "name": {
+      "es": "Git",
+      "en": "Git"
+    },
+    "icon": "devicon-plain:git",
+    "category": "others",
+    "order": 3
+  },
+  {
+    "id": "npm",
+    "name": {
+      "es": "NPM",
+      "en": "NPM"
+    },
+    "icon": "devicon-plain:npm",
+    "category": "others",
+    "order": 4
+  },
+  {
+    "id": "pnpm",
+    "name": {
+      "es": "PNPM",
+      "en": "PNPM"
+    },
+    "icon": "devicon-plain:pnpm",
+    "category": "others",
+    "order": 5
+  }
+]
