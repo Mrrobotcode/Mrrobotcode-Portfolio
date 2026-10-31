@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-31T03:53:34.923Z",
+  "title": "Design System: Mrrobotcode",
+  "extensions": {
+    "motion": [
+      {
+        "name": "editorial",
+        "value": "cubic-bezier(0.16,1,0.3,1)",
+        "purpose": "Transform y opacidad 150 a 300ms, con reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "background",
+        "value": "600px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "desktop-navigation",
+        "value": "1280px"
+      }
+    ],
+    "shadows": []
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CV y envío de formulario",
+      "html": "<button class=\"ds-primary\">Descargar CV</button>",
+      "css": ".ds-primary{background:var(--accent,#000);color:var(--bg,#fff);padding:12px 24px;min-height:48px;border:0;border-radius:12px;font:500 14px Poppins,sans-serif}.ds-primary:hover{opacity:.9}.ds-primary:focus-visible{outline:2px solid var(--accent,#000);outline-offset:4px}.ds-primary:active{transform:scale(.98)}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "description": "Campos visibles del formulario",
+      "html": "<label class=\"ds-label\">Nombre<input class=\"ds-field\" autocomplete=\"name\"></label>",
+      "css": ".ds-label{font:14px Poppins,sans-serif}.ds-field{display:block;margin-top:8px;background:var(--surface-2,#ececec);color:var(--text,#1a1a1a);border:0;border-radius:12px;padding:12px 16px;font:16px Poppins,sans-serif}.ds-field:focus-visible{outline:2px solid var(--accent,#000);outline-offset:4px}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "description": "Metadatos breves",
+      "html": "<span class=\"ds-chip\">Backend</span>",
+      "css": ".ds-chip{display:inline-block;background:var(--surface-2,#ececec);color:var(--muted,#5f5f5f);border-radius:999px;padding:6px 12px;font:12px monospace}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Editorial técnico",
+    "overview": "Sobrio, tranquilo, técnico y artesanal; trabajo real e identidad personal.",
+    "keyCharacteristics": [
+      "Poppins",
+      "Acento Instrument Serif",
+      "Neutros",
+      "PowerShell",
+      "Capturas completas"
+    ],
+    "rules": [
+      {
+        "name": "Disponibilidad",
+        "body": "Verde solo en el punto de estado.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Revisar ambos temas e idiomas",
+      "Certificado alineado a la izquierda"
+    ],
+    "donts": [
+      "No inventar datos",
+      "No CDN de fuentes ni iconos",
+      "No transition: all"
+    ]
+  }
+}

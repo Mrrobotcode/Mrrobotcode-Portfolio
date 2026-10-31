@@ -11,4 +11,7 @@ dist/
 docs/qa/*.png
 docs/qa/*.jpg
 docs/qa/*.html
+docs/qa/lighthouse-es.json
+docs/qa/lighthouse-en.json
+docs/qa/taste-inspection.json
 *.log
