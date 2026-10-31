@@ -1,11 +1,14 @@
 ---
 import '../styles/global.css';
 import { ui, route, type Lang } from '../i18n/ui';
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang;
+}
 const { lang } = Astro.props;
 const t = ui(lang);
 const canonical = new URL(route(lang), Astro.site);
 ---
+
 <!doctype html>
 <html lang={lang}>
   <head>
@@ -14,9 +17,19 @@ const canonical = new URL(route(lang), Astro.site);
     <script is:inline>
       (() => {
         let theme = 'system';
-        try { const saved = localStorage.getItem('mrrobotcode.theme') || localStorage.getItem('theme'); if (['light','dark','system'].includes(saved)) theme = saved; } catch {}
+        try {
+          const saved =
+            localStorage.getItem('mrrobotcode.theme') ||
+            localStorage.getItem('theme');
+          if (['light', 'dark', 'system'].includes(saved)) theme = saved;
+        } catch {}
         document.documentElement.dataset.preference = theme;
-        document.documentElement.dataset.theme = theme === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme;
+        document.documentElement.dataset.theme =
+          theme === 'system'
+            ? matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+            : theme;
       })();
     </script>
     <title>{t.title}</title>
@@ -25,21 +38,36 @@ const canonical = new URL(route(lang), Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="es" href={new URL('/', Astro.site)} />
     <link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site)} />
-    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL('/', Astro.site)}
+    />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'es' ? 'es_DO' : 'en_US'} />
-    <meta property="og:image" content={new URL('/og-portrait.png', Astro.site)} />
+    <meta
+      property="og:image"
+      content={new URL('/og-portrait.png', Astro.site)}
+    />
     <meta property="og:image:alt" content={t.portraitAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={t.title} />
     <meta name="twitter:description" content={t.description} />
-    <meta name="twitter:image" content={new URL('/og-portrait.png', Astro.site)} />
+    <meta
+      name="twitter:image"
+      content={new URL('/og-portrait.png', Astro.site)}
+    />
   </head>
   <body>
-    <a href="#main" class="fixed top-3 left-3 z-[100] -translate-y-24 rounded-xl bg-accent px-5 py-3 text-bg focus:translate-y-0">{t.skip}</a>
+    <a
+      href="#main"
+      class="fixed top-3 left-3 z-[100] -translate-y-24 rounded-xl bg-accent px-5 py-3 text-bg focus:translate-y-0"
+    >
+      {t.skip}
+    </a>
     <slot />
   </body>
 </html>

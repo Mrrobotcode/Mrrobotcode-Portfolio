@@ -1,0 +1,215 @@
+- main:
+  - region "Hey, I’m mrrobotcode.":
+    - img "José Mercedes, Mrrobotcode"
+    - text: Available for work
+    - paragraph: Backend
+    - heading "Hey, I’m mrrobotcode." [level=1]:
+      - text: Hey, I’m
+      - emphasis: mrrobotcode
+      - text: .
+    - paragraph: Developer focused on creating innovative solutions with modern technologies.
+    - paragraph:
+      - img
+      - text: Dominican Republic
+    - link "Download CV":
+      - /url: /CV_Jose_Mercedes_EN.pdf
+      - text: Download CV
+      - img
+    - link "GitHub":
+      - /url: https://github.com/Mrrobotcode
+      - img
+    - link "LinkedIn":
+      - /url: https://www.linkedin.com/in/mrrobotcode/
+      - img
+    - link "Email":
+      - /url: mailto:jenuelmercedes27@gmail.com
+      - img
+    - img
+    - text: Windows PowerShell about_me.ps1
+    - paragraph: My name is José Mercedes, I'm 18 years old, I'm a simple guy, full of aspirations to fulfill and eager to learn and grow both as a person and as a developer.
+    - paragraph: I've loved programming since I was a kid, and since then I've been longing to become a great developer, and although I still have a lot to learn, every day I strive to improve my skills and knowledge.
+    - paragraph: I consider myself a self-taught person and my goal is to continue developing innovative projects that can have an impact wherever I find myself.
+    - group "About me":
+      - button "Who I am"
+      - button "My journey"
+      - button "What’s next"
+    - paragraph: Microsoft Windows [Version 10.0.19044.1234]
+    - paragraph: (c) Microsoft Corporation. All rights reserved.
+    - paragraph: PS C:\Users\Mrrobotcode> .\about_me.exe
+    - button "Read all"
+  - region "Experience":
+    - heading "Experience" [level=2]
+    - paragraph: My professional journey
+    - list:
+      - listitem:
+        - paragraph:
+          - time: Feb 2026
+          - text: "-"
+          - time: Apr 2026
+        - img "Cementos Progreso"
+        - paragraph: Cementos Progreso
+        - heading "IT Intern" [level=3]
+        - paragraph: In my internship, I mainly worked in technical support. I helped with computer maintenance, installation and configuration of operating systems and software, network support, troubleshooting, and assisting users when they had issues with their devices.
+  - region "Projects":
+    - heading "Projects" [level=2]
+    - paragraph: Recent work
+    - article:
+      - 'button "11 screenshots: Open gallery Pharmacy System"':
+        - img "Pharmacy System"
+      - heading "Pharmacy System" [level=3]
+      - paragraph: Sales, Billing and Inventory modules and automates reports.
+      - list "Skills":
+        - listitem "C#"
+        - listitem ".NET"
+        - listitem "SQL Server"
+        - listitem "Visual Studio"
+    - article:
+      - 'button "12 screenshots: Open gallery Barbershop Web App"':
+        - img "Barbershop Web App"
+      - heading "Barbershop Web App" [level=3]
+      - paragraph: Automates reservations, a dashboard with reports and ratings.
+      - list "Skills":
+        - listitem "HTML"
+        - listitem "CSS"
+        - listitem "JavaScript"
+        - listitem "Express.js"
+        - listitem "MySQL"
+    - article:
+      - 'button "9 screenshots: Open gallery Admissions System"':
+        - img "Admissions System"
+      - heading "Admissions System" [level=3]
+      - paragraph: Platform for managing admissions and school administration.
+      - list "Skills":
+        - listitem "HTML"
+        - listitem "Tailwind CSS"
+        - listitem "JavaScript"
+        - listitem "Express.js"
+        - listitem "Supabase"
+    - article:
+      - 'button "1 screenshots: Open gallery Remove Background App"':
+        - img "Remove Background App"
+      - heading "Remove Background App" [level=3]
+      - paragraph: Removes background from images using the Removebg API.
+      - list "Skills":
+        - listitem "HTML"
+        - listitem "CSS"
+        - listitem "JavaScript"
+        - listitem "Express.js"
+      - 'link "Open project: Remove Background App"':
+        - /url: https://removebg-mrrobotcode.netlify.app/
+        - img
+      - 'link "View GitHub repository: Remove Background App"':
+        - /url: https://github.com/Mrrobotcode/Remove-Backgroung-App
+        - img
+  - region "Skills":
+    - heading "Skills" [level=2]
+    - paragraph: Technologies I work with
+    - group "Filter skills":
+      - button "All" [pressed]
+      - button "Frontend"
+      - button "Backend"
+      - button "Other"
+    - list:
+      - listitem:
+        - img
+        - text: HTML
+      - listitem:
+        - img
+        - text: CSS
+      - listitem:
+        - img
+        - text: JavaScript
+      - listitem:
+        - img
+        - text: Tailwind CSS
+      - listitem:
+        - img
+        - text: Bootstrap
+      - listitem:
+        - img
+        - text: Figma
+      - listitem:
+        - img
+        - text: C#
+      - listitem:
+        - img
+        - text: .NET
+      - listitem:
+        - img
+        - text: Node.js
+      - listitem:
+        - img
+        - text: Express.js
+      - listitem:
+        - img
+        - text: SQL
+      - listitem:
+        - img
+        - text: MySQL
+      - listitem:
+        - img
+        - text: SQL Server
+      - listitem:
+        - img
+        - text: PostgreSQL
+      - listitem:
+        - img
+        - text: Supabase
+      - listitem:
+        - img
+        - text: Apache
+      - listitem:
+        - img
+        - text: Docker
+      - listitem:
+        - img
+        - text: Netlify
+      - listitem:
+        - img
+        - text: Git
+      - listitem:
+        - img
+        - text: NPM
+      - listitem:
+        - img
+        - text: PNPM
+    - paragraph
+  - region "Certifications":
+    - heading "Certifications" [level=2]
+    - paragraph: Courses and certificates obtained
+    - article:
+      - 'button "Open gallery: Learn SQL"':
+        - img "Learn SQL"
+      - img
+      - paragraph:
+        - time: September 2026
+      - heading "Learn SQL" [level=3]
+      - paragraph: Midudev (Miguel Ángel Durán)
+      - link "View certificate":
+        - /url: https://www.aprendesql.dev/certificado/1afc2951-c29e-465a-9986-8fd17cbe892e
+        - text: View certificate
+        - img
+  - region "Have a project in mind? Let’s talk!":
+    - paragraph: Contact
+    - heading "Have a project in mind? Let’s talk!" [level=2]
+    - paragraph: Let's talk about how I can help you make it happen.
+    - link "jenuelmercedes27@gmail.com":
+      - /url: mailto:jenuelmercedes27@gmail.com
+    - text: Available for work
+    - paragraph: All fields are required.
+    - text: Name
+    - textbox "Name":
+      - /placeholder: Your name
+    - text: Email
+    - textbox "Email":
+      - /placeholder: your@email.com
+    - text: Subject
+    - textbox "Subject":
+      - /placeholder: What do you want to talk about?
+    - text: Message
+    - textbox "Message":
+      - /placeholder: Tell me about your project
+    - button "Send message":
+      - text: Send message
+      - img
+    - status

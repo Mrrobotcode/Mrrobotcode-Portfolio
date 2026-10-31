@@ -2,31 +2,79 @@
 import { Icon } from 'astro-icon/components';
 import type { CollectionEntry } from 'astro:content';
 import { ui, type Lang } from '../i18n/ui';
-interface Props { skills: CollectionEntry<'skills'>[]; lang: Lang }
+interface Props {
+  skills: CollectionEntry<'skills'>[];
+  lang: Lang;
+}
 const { skills, lang } = Astro.props;
 const t = ui(lang);
 const categories = ['all', 'frontend', 'backend', 'others'];
-const ordered = [...skills].sort((a,b) => categories.indexOf(a.data.category) - categories.indexOf(b.data.category) || a.data.order-b.data.order);
+const ordered = [...skills].sort(
+  (a, b) =>
+    categories.indexOf(a.data.category) - categories.indexOf(b.data.category) ||
+    a.data.order - b.data.order,
+);
 ---
+
 <div class="grid items-start gap-8 md:grid-cols-[180px_1fr] md:gap-12">
-  <div role="group" aria-label={t.filterLabel} class="flex gap-2 overflow-x-auto pb-2 md:sticky md:top-28 md:flex-col md:overflow-visible">
-    {categories.map((category,i) => <button type="button" data-filter={category} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="skills-grid" class="min-h-11 shrink-0 rounded-full bg-surface px-5 py-2 text-left text-sm hover:bg-surface-2 aria-pressed:bg-accent aria-pressed:text-bg md:rounded-xl">{t.filters[i]}</button>)}
+  <div
+    role="group"
+    aria-label={t.filterLabel}
+    class="flex gap-2 overflow-x-auto pb-2 md:sticky md:top-28 md:flex-col md:overflow-visible"
+  >
+    {categories.map((category, i) => (
+      <button
+        type="button"
+        data-filter={category}
+        aria-pressed={i === 0 ? 'true' : 'false'}
+        aria-controls="skills-grid"
+        class="min-h-11 shrink-0 rounded-full bg-surface px-5 py-2 text-left text-sm hover:bg-surface-2 aria-pressed:bg-accent aria-pressed:text-bg md:rounded-xl"
+      >
+        {t.filters[i]}
+      </button>
+    ))}
   </div>
   <div>
-    <ul id="skills-grid" class="grid grid-cols-[repeat(auto-fill,96px)] content-start justify-start gap-x-3 gap-y-6 sm:grid-cols-[repeat(auto-fill,minmax(110px,124px))]" data-reveal>
-      {ordered.map(({ data }) => <li data-category={data.category} class="flex flex-col items-center gap-3 rounded-2xl bg-surface px-2 py-5"><Icon name={data.icon} size={29} /><span class="text-center text-xs">{data.name[lang]}</span></li>)}
+    <ul
+      id="skills-grid"
+      class="grid grid-cols-[repeat(auto-fill,96px)] content-start justify-start gap-x-3 gap-y-6 sm:grid-cols-[repeat(auto-fill,minmax(110px,124px))]"
+      data-reveal
+    >
+      {ordered.map(({ data }) => (
+        <li
+          data-category={data.category}
+          class="flex flex-col items-center gap-3 rounded-2xl bg-surface px-2 py-5"
+        >
+          <Icon name={data.icon} size={29} />
+          <span class="text-center text-xs">{data.name[lang]}</span>
+        </li>
+      ))}
     </ul>
-    <p id="skills-status" aria-live="polite" data-label={t.skillsResult} class="sr-only"></p>
+    <p
+      id="skills-status"
+      aria-live="polite"
+      data-label={t.skillsResult}
+      class="sr-only"
+    ></p>
   </div>
 </div>
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
   const items = document.querySelectorAll<HTMLElement>('[data-category]');
-  buttons.forEach(button => button.addEventListener('click', () => {
-    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    let count = 0;
-    items.forEach(item => { item.hidden = button.dataset.filter !== 'all' && item.dataset.category !== button.dataset.filter; if (!item.hidden) count++; });
-    const status = document.querySelector<HTMLElement>('#skills-status')!;
-    status.textContent = `${count} ${status.dataset.label}`;
-  }));
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      buttons.forEach((item) =>
+        item.setAttribute('aria-pressed', String(item === button)),
+      );
+      let count = 0;
+      items.forEach((item) => {
+        item.hidden =
+          button.dataset.filter !== 'all' &&
+          item.dataset.category !== button.dataset.filter;
+        if (!item.hidden) count++;
+      });
+      const status = document.querySelector<HTMLElement>('#skills-status')!;
+      status.textContent = `${count} ${status.dataset.label}`;
+    }),
+  );
 </script>

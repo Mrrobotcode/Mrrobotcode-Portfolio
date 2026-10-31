@@ -16,11 +16,7 @@
   "closeMenu": "Close menu",
   "navigation": "Main navigation",
   "theme": "Theme",
-  "themeOptions": [
-    "Light",
-    "Dark",
-    "System"
-  ],
+  "themeOptions": ["Light", "Dark", "System"],
   "language": "Language",
   "languageSwitch": "Switch to Spanish",
   "hello": "Hey, I’m",
@@ -55,12 +51,7 @@
   "next": "Next image",
   "image": "Image",
   "of": "of",
-  "filters": [
-    "All",
-    "Frontend",
-    "Backend",
-    "Other"
-  ],
+  "filters": ["All", "Frontend", "Backend", "Other"],
   "filterLabel": "Filter skills",
   "skillsResult": "skills shown",
   "certificateView": "View certificate",
@@ -73,12 +64,7 @@
   "credit": "Inspired by",
   "creditName": "midudev",
   "form": {
-    "labels": [
-      "Name",
-      "Email",
-      "Subject",
-      "Message"
-    ],
+    "labels": ["Name", "Email", "Subject", "Message"],
     "placeholders": [
       "Your name",
       "your@email.com",
@@ -97,11 +83,8 @@
     "requiredHint": "All fields are required.",
     "noScript": "Enable JavaScript to send the form, or email me directly."
   },
-  "aboutTopics": [
-    "Who I am",
-    "My journey",
-    "What’s next"
-  ],
+  "aboutTopics": ["Who I am", "My journey", "What’s next"],
   "replay": "Replay introduction",
-  "readAll": "Read all"
+  "readAll": "Read all",
+  "captures": "screenshots"
 }

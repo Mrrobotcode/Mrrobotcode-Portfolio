@@ -1,4 +1,9 @@
 ---
-interface Props { text: string }
+interface Props {
+  text: string;
+}
 ---
-<span class="rounded-full bg-surface-2 px-3 py-1.5 font-mono text-xs text-muted">{Astro.props.text}</span>
+
+<span class="rounded-full bg-surface-2 px-3 py-1.5 font-mono text-xs text-muted">
+  {Astro.props.text}
+</span>

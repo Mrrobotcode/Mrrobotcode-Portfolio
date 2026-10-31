@@ -23,12 +23,7 @@
       "farmacia_image_ten.png",
       "farmacia_image_eleven.png"
     ],
-    "tech": [
-      "csharp",
-      "dotnet",
-      "sqlserver",
-      "visualstudio"
-    ]
+    "tech": ["csharp", "dotnet", "sqlserver", "visualstudio"]
   },
   {
     "id": "barbershop",
@@ -55,13 +50,7 @@
       "baberia_image_eleven.jpeg",
       "baberia_image_twelve.jpeg"
     ],
-    "tech": [
-      "html",
-      "css",
-      "javascript",
-      "express",
-      "mysql"
-    ]
+    "tech": ["html", "css", "javascript", "express", "mysql"]
   },
   {
     "id": "admissions",
@@ -85,13 +74,7 @@
       "admisiones_image_eight.png",
       "admisiones_image_nine.png"
     ],
-    "tech": [
-      "html",
-      "tailwind",
-      "javascript",
-      "express",
-      "supabase"
-    ]
+    "tech": ["html", "tailwind", "javascript", "express", "supabase"]
   },
   {
     "id": "remove-background",
@@ -104,15 +87,8 @@
       "es": "Elimina el fondo de imágenes, utilizando la API de Removebg.",
       "en": "Removes background from images using the Removebg API."
     },
-    "images": [
-      "removegb-picture_one.png"
-    ],
-    "tech": [
-      "html",
-      "css",
-      "javascript",
-      "express"
-    ],
+    "images": ["removegb-picture_one.png"],
+    "tech": ["html", "css", "javascript", "express"],
     "demo": "https://removebg-mrrobotcode.netlify.app/",
     "repository": "https://github.com/Mrrobotcode/Remove-Backgroung-App"
   }

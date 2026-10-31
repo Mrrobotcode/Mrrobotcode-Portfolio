@@ -2,22 +2,94 @@
 import { Icon } from 'astro-icon/components';
 import { ui, type Lang } from '../i18n/ui';
 import { profile } from '../content/profile';
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang;
+}
 const t = ui(Astro.props.lang);
 const names = ['from_name', 'from_email', 'subject', 'message'];
 ---
-<form id="contact-form" class="min-w-0 rounded-3xl bg-surface p-6 md:p-8" novalidate data-messages={JSON.stringify(t.form)} data-email={profile.email}>
+
+<form
+  id="contact-form"
+  class="min-w-0 rounded-3xl bg-surface p-6 md:p-8"
+  novalidate
+  data-messages={JSON.stringify(t.form)}
+  data-email={profile.email}
+>
   <p class="mb-6 text-xs text-muted">{t.form.requiredHint}</p>
   <div class="grid gap-5 sm:grid-cols-2">
-    {names.map((name, i) => <div class:list={[i > 1 && 'sm:col-span-2']}>
-      <label for={name} class="mb-2 block text-sm font-medium">{t.form.labels[i]}</label>
-      {name === 'message' ? <textarea id={name} name={name} required rows={5} maxlength={5000} placeholder={t.form.placeholders[i]} aria-describedby={`${name}-error`} class="field-control resize-y"></textarea> : <input id={name} name={name} required type={name === 'from_email' ? 'email' : 'text'} maxlength={name === 'from_email' ? 254 : 160} autocomplete={name === 'from_name' ? 'name' : name === 'from_email' ? 'email' : 'off'} placeholder={t.form.placeholders[i]} aria-describedby={`${name}-error`} class="field-control" />}
-      <p id={`${name}-error`} class="mt-1 text-xs text-ink" hidden></p>
-    </div>)}
+    {names.map((name, i) => (
+      <div class:list={[i > 1 && 'sm:col-span-2']}>
+        <label for={name} class="mb-2 block text-sm font-medium">
+          {t.form.labels[i]}
+        </label>
+        {name === 'message' ? (
+          <textarea
+            id={name}
+            name={name}
+            required
+            rows={5}
+            maxlength={5000}
+            placeholder={t.form.placeholders[i]}
+            aria-describedby={`${name}-error`}
+            class="field-control resize-y"
+          ></textarea>
+        ) : (
+          <input
+            id={name}
+            name={name}
+            required
+            type={name === 'from_email' ? 'email' : 'text'}
+            maxlength={name === 'from_email' ? 254 : 160}
+            autocomplete={
+              name === 'from_name'
+                ? 'name'
+                : name === 'from_email'
+                  ? 'email'
+                  : 'off'
+            }
+            placeholder={t.form.placeholders[i]}
+            aria-describedby={`${name}-error`}
+            class="field-control"
+          />
+        )}
+        <p id={`${name}-error`} class="mt-1 text-xs text-ink" hidden></p>
+      </div>
+    ))}
   </div>
-  <div hidden aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-  <button type="submit" id="contact-submit" class="primary-button mt-6 w-full"><span id="submit-label">{t.form.submit}</span><Icon name="lucide:arrow-up-right" size={19} /><span id="sending-indicator" hidden aria-hidden="true">…</span></button>
-  <p id="form-status" role="status" aria-live="polite" aria-atomic="true" class="mt-4 text-sm"></p>
-  <noscript><p class="mt-4 text-sm">{t.form.noScript} <a class="underline" href={`mailto:${profile.email}`}>{profile.email}</a></p></noscript>
+  <div hidden aria-hidden="true">
+    <label for="website">Website</label>
+    <input
+      id="website"
+      name="website"
+      type="text"
+      tabindex="-1"
+      autocomplete="off"
+    />
+  </div>
+  <button type="submit" id="contact-submit" class="primary-button mt-6 w-full">
+    <span id="submit-label">{t.form.submit}</span>
+    <Icon name="lucide:arrow-up-right" size={19} />
+    <span id="sending-indicator" hidden aria-hidden="true">
+      …
+    </span>
+  </button>
+  <p
+    id="form-status"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+    class="mt-4 text-sm"
+  ></p>
+  <noscript>
+    <p class="mt-4 text-sm">
+      {t.form.noScript}{' '}
+      <a class="underline" href={`mailto:${profile.email}`}>
+        {profile.email}
+      </a>
+    </p>
+  </noscript>
 </form>
-<script>import '../scripts/contact';</script>
+<script>
+  import '../scripts/contact';
+</script>

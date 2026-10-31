@@ -8,7 +8,14 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
-  i18n: { defaultLocale: 'es', locales: ['es', 'en'], routing: { prefixDefaultLocale: false } },
-  integrations: [icon(), sitemap({ i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } } })],
+  i18n: {
+    defaultLocale: 'es',
+    locales: ['es', 'en'],
+    routing: { prefixDefaultLocale: false },
+  },
+  integrations: [
+    icon(),
+    sitemap({ i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } } }),
+  ],
   vite: { plugins: [tailwindcss()] },
 });
