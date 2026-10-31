@@ -1,0 +1,11 @@
+---
+import { Icon } from 'astro-icon/components';
+import { profile } from '../content/profile';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const t = ui(Astro.props.lang);
+const links = [{ href: profile.github, label: 'GitHub', icon: 'simple-icons:github' }, { href: profile.linkedin, label: 'LinkedIn', icon: 'lucide:linkedin' }, { href: `mailto:${profile.email}`, label: t.emailLabel, icon: 'lucide:mail' }];
+---
+<div class="flex items-center gap-1">
+  {links.map(link => <a href={link.href} target={link.href.startsWith('https') ? '_blank' : undefined} rel="noopener noreferrer" class="icon-button" aria-label={link.label} title={link.label}><Icon name={link.icon} size={20} /></a>)}
+</div>

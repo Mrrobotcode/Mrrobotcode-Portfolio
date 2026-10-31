@@ -96,5 +96,12 @@
     "unavailable": "The form is currently unavailable. Please use the email address shown here.",
     "requiredHint": "All fields are required.",
     "noScript": "Enable JavaScript to send the form, or email me directly."
-  }
+  },
+  "aboutTopics": [
+    "Who I am",
+    "My journey",
+    "What’s next"
+  ],
+  "replay": "Replay introduction",
+  "readAll": "Read all"
 }

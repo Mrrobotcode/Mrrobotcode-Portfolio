@@ -1,0 +1,5 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+---
+<span class="inline-flex items-center gap-2 rounded-full bg-surface-2 px-3 py-2 text-xs text-ink"><span class="size-1.5 shrink-0 rounded-full bg-status" aria-hidden="true"></span>{ui(Astro.props.lang).available}</span>

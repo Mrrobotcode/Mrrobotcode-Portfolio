@@ -1,0 +1,17 @@
+---
+import { Icon } from 'astro-icon/components';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const t = ui(lang);
+const options = ['light', 'dark', 'system'];
+const icons = ['sun', 'moon', 'monitor'];
+---
+<div class="relative" data-theme-control>
+  <button class="icon-button" type="button" data-theme-toggle aria-label={t.theme} title={t.theme} aria-expanded="false" aria-controls={id}>
+    {icons.map((name, i) => <span data-theme-icon={options[i]} hidden={i !== 2}><Icon name={`lucide:${name}`} size={20} /></span>)}
+  </button>
+  <div id={id} hidden class="absolute top-full right-0 z-20 mt-2 min-w-40 rounded-2xl bg-surface-2 p-2">
+    {options.map((value, i) => <button type="button" data-theme-option={value} aria-pressed="false" class="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm hover:bg-bg aria-pressed:bg-bg"><Icon name={`lucide:${icons[i]}`} size={18} />{t.themeOptions[i]}</button>)}
+  </div>
+</div>

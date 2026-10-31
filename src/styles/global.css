@@ -53,6 +53,7 @@
   button, summary { @apply cursor-pointer; }
   button:disabled { @apply cursor-wait opacity-60; }
   a { @apply underline-offset-4; }
+  p { text-wrap: pretty; }
   h1, h2, h3 { @apply text-balance; }
   ::selection { @apply bg-accent text-bg; }
   input, textarea { caret-color: var(--accent); }

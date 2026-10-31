@@ -1,0 +1,17 @@
+---
+import { Icon } from 'astro-icon/components';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const t = ui(Astro.props.lang);
+---
+<div class="overflow-hidden rounded-3xl bg-surface text-left">
+  <div class="flex items-center gap-3 bg-surface-2 px-5 py-4 font-mono text-xs text-muted"><Icon name="lucide:terminal" size={16} /><span>{t.terminalTitle}</span><span class="ml-auto hidden font-mono sm:inline">about_me.ps1</span><span class="ml-auto opacity-50" aria-hidden="true"><Icon name="lucide:minus" size={14} /></span></div>
+  <div class="sr-only">{t.about.map(text => <p>{text}</p>)}</div>
+  <div class="p-5 font-mono text-[13px] leading-[1.85] sm:p-7">
+    <div class="mb-6 flex flex-wrap gap-2" role="group" aria-label={t.nav[0]}>{t.aboutTopics.map((topic,i) => <button type="button" data-about-topic={i} aria-pressed="false" class="min-h-11 rounded-xl bg-surface-2 px-3 text-xs text-ink aria-pressed:bg-accent aria-pressed:text-bg">{topic}</button>)}</div><p class="sr-only">{t.terminalSystem}</p>
+    <p class="sr-only">{t.terminalCopyright}</p>
+    <p class="mt-5 mb-5 break-words text-ink">PS C:\Users\Mrrobotcode&gt; <span class="whitespace-nowrap">.\{t.terminalCommand}</span></p>
+    <div id="terminal-lines" aria-hidden="true" class="min-h-64 space-y-4 text-muted">{t.about.map(text => <p>{text}</p>)}</div>
+    <div class="mt-6 flex items-center justify-between gap-3"><span class="inline-block h-4 w-2 bg-muted" aria-hidden="true"></span><button type="button" data-about-all class="min-h-11 rounded-xl px-3 text-xs text-muted hover:bg-surface-2">{t.readAll}</button></div>
+  </div>
+</div>

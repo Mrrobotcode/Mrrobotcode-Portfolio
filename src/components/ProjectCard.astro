@@ -1,0 +1,34 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import type { CollectionEntry } from 'astro:content';
+import { asset } from '../assets/images';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { entry: CollectionEntry<'projects'>; lang: Lang; skills: CollectionEntry<'skills'>[] }
+const { entry: { data }, lang, skills } = Astro.props;
+const t = ui(lang);
+const images = await Promise.all(data.images.map(async (name, i) => {
+  const source = asset(name);
+  const image = await getImage({ src: source, width: Math.min(source.width, 1600), format: 'webp' });
+  return { src: image.src, width: source.width, height: source.height, alt: `${data.title[lang]}: ${t.image.toLowerCase()} ${i + 1} ${t.of} ${data.images.length}` };
+}));
+const tech = data.tech.map(id => skills.find(skill => skill.id === id)?.data ?? (id === 'visualstudio' ? { icon: 'devicon-plain:visualstudio', name: { es: 'Visual Studio', en: 'Visual Studio' } } : undefined)).filter(Boolean);
+---
+<article class="group min-w-0" data-reveal>
+  <button type="button" class="relative block w-full cursor-zoom-in overflow-hidden rounded-3xl bg-surface-2 p-5 sm:p-7" data-gallery={JSON.stringify(images)} data-gallery-title={data.title[lang]} aria-label={`${data.images.length} ${t.gallery.toLowerCase()}: ${t.openGallery} ${data.title[lang]}`}>
+    <span class="mb-4 flex items-center justify-between text-muted" aria-hidden="true"><span class="flex gap-1.5"><span class="size-1.5 rounded-full bg-muted/30"></span><span class="size-1.5 rounded-full bg-muted/30"></span><span class="size-1.5 rounded-full bg-muted/30"></span></span><span class="font-mono text-[11px]">{data.images.length} {t.gallery.toLowerCase()}</span></span>
+    <Image src={asset(data.images[0]!)} alt={data.title[lang]} width={1000} height={625} widths={[360, 600, 1000]} sizes="(min-width: 1280px) 540px, (min-width: 640px) 44vw, 85vw" format="webp" loading="lazy" class="aspect-[8/5] w-full rounded-xl object-contain motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-editorial group-hover:-translate-y-1" />
+    <span class="absolute right-3 bottom-3 flex size-11 items-center justify-center rounded-xl bg-bg text-ink" aria-hidden="true"><Icon name="lucide:expand" size={18} /></span>
+  </button>
+  <div class="px-1 pt-6 pb-5">
+    <h3 class="text-xl leading-snug font-medium tracking-tight sm:text-2xl">{data.title[lang]}</h3>
+    <p class="mt-3 max-w-[48ch] text-base leading-[1.8] text-muted">{data.description[lang]}</p>
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
+      <ul class="flex flex-wrap gap-3" aria-label={t.nav[3]}>{tech.map(item => item && <li title={item.name[lang]}><Icon name={item.icon} size={21} aria-hidden="true" /><span class="sr-only">{item.name[lang]}</span></li>)}</ul>
+      <div class="flex items-center gap-1">
+        {data.demo && <a href={data.demo} target="_blank" rel="noopener noreferrer" class="icon-button" aria-label={`${t.demo}: ${data.title[lang]}`} title={t.demo}><Icon name="lucide:arrow-up-right" size={20} /></a>}
+        {data.repository && <a href={data.repository} target="_blank" rel="noopener noreferrer" class="icon-button" aria-label={`${t.repository}: ${data.title[lang]}`} title={t.repository}><Icon name="simple-icons:github" size={20} /></a>}
+      </div>
+    </div>
+  </div>
+</article>

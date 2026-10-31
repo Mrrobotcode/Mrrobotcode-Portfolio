@@ -1,0 +1,9 @@
+---
+import { ui, route, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const target = lang === 'es' ? 'en' : 'es';
+---
+<a href={route(target)} data-language={target} class="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-xl px-2 font-mono text-sm hover:bg-surface-2" aria-label={`${lang.toUpperCase()} / ${target.toUpperCase()}: ${ui(lang).languageSwitch}`} title={ui(lang).languageSwitch}>
+  <span>{lang.toUpperCase()}</span><span aria-hidden="true" class="text-muted">/</span><span aria-hidden="true" class="text-muted">{target.toUpperCase()}</span>
+</a>

@@ -96,5 +96,12 @@
     "unavailable": "El formulario no está disponible ahora. Escríbeme al correo que aparece aquí.",
     "requiredHint": "Todos los campos son obligatorios.",
     "noScript": "Para enviar el formulario, activa JavaScript o escríbeme por correo."
-  }
+  },
+  "aboutTopics": [
+    "Quién soy",
+    "Mi camino",
+    "Lo que busco"
+  ],
+  "replay": "Repetir presentación",
+  "readAll": "Leer todo"
 }

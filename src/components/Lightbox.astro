@@ -1,0 +1,15 @@
+---
+import { Icon } from 'astro-icon/components';
+import { getImage } from 'astro:assets';
+import { asset } from '../assets/images';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const t = ui(Astro.props.lang);
+const initialImage = await getImage({ src: asset('farmacia_image_one.png'), format: 'webp' });
+---
+<dialog id="lightbox" aria-labelledby="gallery-title" class="m-auto max-h-[80dvh] w-[90vw] max-w-[1100px] overflow-y-auto rounded-2xl bg-surface p-4 text-ink backdrop:bg-black/75 sm:p-6">
+  <div class="mb-3 flex items-center justify-between gap-3"><h2 id="gallery-title" class="text-base font-medium">{t.gallery}</h2><button id="gallery-close" type="button" class="icon-button" aria-label={t.close} title={t.close}><Icon name="lucide:x" size={22} /></button></div>
+  <img id="gallery-image" src={initialImage.src} alt={t.gallery} loading="lazy" width="711" height="402" class="mx-auto max-h-[calc(80dvh-10rem)] w-auto max-w-full rounded-xl object-contain" />
+  <div class="mt-3 flex items-center justify-center gap-5"><button id="gallery-prev" type="button" class="icon-button" aria-label={t.previous} title={t.previous}><Icon name="lucide:arrow-left" size={20} /></button><p id="gallery-counter" aria-live="polite" class="min-w-16 text-center font-mono text-sm"></p><button id="gallery-next" type="button" class="icon-button" aria-label={t.next} title={t.next}><Icon name="lucide:arrow-right" size={20} /></button></div>
+</dialog>
+<script>import '../scripts/lightbox';</script>

@@ -1,0 +1,19 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import type { CollectionEntry } from 'astro:content';
+import { asset } from '../assets/images';
+import { ui, type Lang } from '../i18n/ui';
+interface Props { entry: CollectionEntry<'certifications'>; lang: Lang }
+const { entry: { data }, lang } = Astro.props;
+const t = ui(lang);
+const source = asset(data.image);
+const image = await getImage({ src: source, width: source.width, format: 'webp' });
+---
+<article class="grid w-full max-w-[860px] items-center gap-6 rounded-3xl bg-surface p-5 sm:grid-cols-[1.15fr_1fr] sm:gap-8 sm:p-7" data-reveal>
+  <button type="button" class="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl" data-gallery={JSON.stringify([{src:image.src,width:source.width,height:source.height,alt:data.title[lang]}])} data-gallery-title={data.title[lang]} aria-label={`${t.openGallery}: ${data.title[lang]}`}>
+    <Image src={source} alt={data.title[lang]} width={700} height={496} format="webp" loading="lazy" class="aspect-[1.41] w-full object-contain" />
+    <span class="absolute right-3 bottom-3 flex size-11 items-center justify-center rounded-xl bg-bg" aria-hidden="true"><Icon name="lucide:expand" size={18} /></span>
+  </button>
+  <div class="px-1 py-3"><Icon name="lucide:award" size={26} class="mb-5 text-muted" /><p class="mb-3 font-mono text-xs text-muted"><time datetime={data.date}>{data.dateLabel[lang]}</time></p><h3 class="text-2xl font-medium">{data.title[lang]}</h3><p class="mt-2 text-sm text-muted">{data.issuer[lang]}</p><a href={data.url} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-4 text-sm text-bg">{t.certificateView}<Icon name="lucide:arrow-up-right" size={18} /></a></div>
+</article>

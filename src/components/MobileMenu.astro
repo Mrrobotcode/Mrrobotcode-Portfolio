@@ -1,0 +1,22 @@
+---
+import { ui, sections, type Lang } from '../i18n/ui';
+import ThemeToggle from './ThemeToggle.astro';
+import LangToggle from './LangToggle.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui(lang);
+---
+<dialog id="mobile-menu" class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-bg text-ink backdrop:bg-bg" aria-label={t.navigation}>
+  <div class="page-frame flex h-20 items-center justify-between">
+    <a href="#sobre-mi" data-menu-link class="py-3 font-medium tracking-tight">{t.name}<span class="text-muted">.</span></a>
+    <button type="button" id="menu-close" class="icon-button group" aria-label={t.closeMenu} title={t.closeMenu}>
+      <span class="relative block size-6" aria-hidden="true"><span class="absolute top-3 left-0 h-px w-6 rotate-45 bg-ink"></span><span class="absolute top-3 left-0 h-px w-6 -rotate-45 bg-ink"></span></span>
+    </button>
+  </div>
+  <div class="page-frame flex min-h-[calc(100%-5rem)] flex-col justify-center pb-16">
+    <nav aria-label={t.navigation} class="flex flex-col items-start gap-2">
+      {sections.map((id, i) => <a data-menu-link href={`#${id}`} class="mobile-nav-link block min-h-11 py-2 text-2xl font-medium hover:underline sm:text-3xl">{t.nav[i]}</a>)}
+    </nav>
+    <div class="mt-10 flex items-center gap-4"><ThemeToggle lang={lang} id="mobile-theme" /><LangToggle lang={lang} /></div>
+  </div>
+</dialog>

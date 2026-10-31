@@ -1,0 +1,14 @@
+---
+import { ui, sections, type Lang } from '../i18n/ui';
+import { profile } from '../content/profile';
+interface Props { lang: Lang }
+const t = ui(Astro.props.lang);
+const year = new Intl.DateTimeFormat('en', {year: 'numeric', timeZone: 'America/Santo_Domingo'}).format(new Date());
+---
+<footer class="mt-10 bg-surface py-14 md:py-16">
+  <div class="page-frame grid gap-10 sm:grid-cols-[1.3fr_1fr_1fr]">
+    <div><a href="#sobre-mi" class="inline-flex min-h-11 items-center text-2xl font-medium tracking-tight">{t.name}.</a><p class="mt-3 text-xs text-muted">© {year} {t.name}</p><p class="mt-3 text-xs text-muted">{t.credit} <a href={profile.credit} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center underline">{t.creditName}</a></p></div>
+    <div><h2 class="mb-3 text-sm font-medium">{t.socialHeading}</h2><ul class="text-sm text-muted">{[{href:profile.github,label:'GitHub'},{href:profile.linkedin,label:'LinkedIn'},{href:`mailto:${profile.email}`,label:t.emailLabel}].map(link => <li><a href={link.href} target={link.href.startsWith('https')?'_blank':undefined} rel="noopener noreferrer" class="inline-flex min-h-11 items-center hover:text-ink hover:underline">{link.label}</a></li>)}</ul></div>
+    <div><h2 class="mb-3 text-sm font-medium">{t.explore}</h2><ul class="text-sm text-muted">{sections.map((id,i) => <li><a href={`#${id}`} class="inline-flex min-h-11 items-center hover:text-ink hover:underline">{t.nav[i]}</a></li>)}</ul></div>
+  </div>
+</footer>

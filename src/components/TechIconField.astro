@@ -1,0 +1,7 @@
+---
+import { Icon } from 'astro-icon/components';
+const icons = ['devicon-plain:javascript', 'devicon-plain:nodejs', 'devicon-plain:docker', 'devicon-plain:git', 'devicon-plain:html5', 'devicon-plain:css3', 'devicon-plain:csharp', 'devicon-plain:postgresql', 'simple-icons:express', 'simple-icons:tailwindcss', 'devicon-plain:mysql', 'devicon-plain:figma', 'devicon-plain:dot-net', 'devicon-plain:supabase', 'devicon-plain:apache'];
+---
+<div id="tech-field" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 hidden grid-cols-15 content-around justify-items-center gap-6 overflow-hidden px-5 py-10 min-[600px]:grid">
+  {Array.from({length: 105}, (_, i) => <span class="tech-field-icon block text-ink opacity-[0.035]"><Icon name={icons[(i * 7) % icons.length]!} size={30} /></span>)}
+</div>
