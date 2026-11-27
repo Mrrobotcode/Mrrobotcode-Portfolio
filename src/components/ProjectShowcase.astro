@@ -1,0 +1,149 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import type { CollectionEntry } from 'astro:content';
+import { asset } from '../assets/images';
+import { ui, type Lang } from '../i18n/ui';
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  lang: Lang;
+  skills: CollectionEntry<'skills'>[];
+}
+const {
+  entry: { data, id },
+  lang,
+  skills,
+} = Astro.props;
+const t = ui(lang);
+const images = await Promise.all(
+  data.images.map(async (name, i) => {
+    const source = asset(name);
+    const image = await getImage({
+      src: source,
+      width: Math.min(source.width, 1600),
+      format: 'webp',
+    });
+    return {
+      src: image.src,
+      width: source.width,
+      height: source.height,
+      alt: `${data.title[lang]}: ${t.image.toLowerCase()} ${i + 1} ${t.of} ${data.images.length}`,
+    };
+  }),
+);
+const tech = data.tech
+  .map(
+    (id) =>
+      skills.find((skill) => skill.id === id)?.data ??
+      (id === 'visualstudio'
+        ? {
+            icon: 'devicon-plain:visualstudio',
+            name: { es: 'Visual Studio', en: 'Visual Studio' },
+          }
+        : undefined),
+  )
+  .filter(Boolean);
+const compositions: Record<string, string[]> = {
+  pharmacy: [
+    'farmacia_image_four.png',
+    'farmacia_image_three.png',
+    'farmacia_image_seven.png',
+  ],
+  barbershop: [
+    'baberia_image_one.jpeg',
+    'baberia_image_nine.jpeg',
+    'baberia_image_four.jpeg',
+  ],
+  admissions: [
+    'admisiones_image_one.png',
+    'admisiones_image_five.png',
+    'admisiones_image_nine.png',
+  ],
+};
+const selected = compositions[id] ?? [data.images[0]!];
+---
+
+<article class="project-spread" data-reveal>
+  <div class="project-information">
+    <h3>{data.title[lang]}</h3>
+    <p>{data.description[lang]}</p>
+    <ul class="project-technologies" aria-label={t.nav[3]}>
+      {tech.map(
+        (item) =>
+          item && (
+            <li>
+              <Icon name={item.icon} size={23} />
+              <span>{item.name[lang]}</span>
+            </li>
+          ),
+      )}
+    </ul>
+    <div class="project-destinations">
+      {data.demo && (
+        <a href={data.demo} target="_blank" rel="noopener noreferrer">
+          {t.demo}
+          <Icon name="lucide:arrow-up-right" size={18} />
+        </a>
+      )}
+      {data.repository && (
+        <a
+          href={data.repository}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${t.repository}: ${data.title[lang]}`}
+        >
+          <Icon name="simple-icons:github" size={22} />
+          <span>GitHub</span>
+        </a>
+      )}
+    </div>
+  </div>
+  <button
+    type="button"
+    class="project-preview"
+    data-gallery={JSON.stringify(images)}
+    data-gallery-title={data.title[lang]}
+  >
+    <span
+      class:list={[
+        'project-composition',
+        selected.length === 1 && 'project-composition-single',
+      ]}
+    >
+      {selected.length === 1 && (
+        <>
+          <span
+            class="image-support image-support-back"
+            aria-hidden="true"
+          ></span>
+          <span
+            class="image-support image-support-front"
+            aria-hidden="true"
+          ></span>
+        </>
+      )}
+      {selected.map((name, i) => (
+        <Image
+          src={asset(name)}
+          alt={i === 0 ? data.title[lang] : ''}
+          aria-hidden={i > 0 ? 'true' : undefined}
+          width={1000}
+          widths={[360, 600, 1000]}
+          sizes="(min-width: 1024px) 700px, 90vw"
+          format="webp"
+          loading="lazy"
+          class={`project-image project-plane project-plane-${i}`}
+        />
+      ))}
+    </span>
+    <span class="gallery-caption">
+      <span>
+        {data.images.length} {t.captures}
+      </span>
+      <span class="gallery-action">
+        {t.openGallery}
+        <Icon name="lucide:expand" size={19} />
+      </span>
+    </span>
+  </button>
+</article>

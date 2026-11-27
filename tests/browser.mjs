@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const base = process.env.QA_URL || 'http://127.0.0.1:4321';
-const out = 'docs/qa';
+const out = 'test-results';
 fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const results = { matrix: [], checks: [], errors: [] };
@@ -34,10 +34,11 @@ try {
           theme,
         );
         assert.equal(await page.locator('main h1').count(), 1);
-        assert.equal(await page.locator('main > section').count(), 6);
+        assert.equal(await page.locator('main section[id]').count(), 7);
+        assert.equal(await page.locator('#inicio #sobre-mi').count(), 0);
         assert.equal(await page.locator('[data-gallery]').count(), 5);
         assert.equal(await page.locator('[data-category]').count(), 21);
-        assert.equal(await page.locator('.tech-field-icon').count(), 105);
+        assert.equal(await page.locator('#tech-field').count(), 0);
         assert.equal(
           await page.locator('#menu-open').isVisible(),
           width < 1280,
@@ -235,14 +236,14 @@ try {
   const noJs = await browser.newContext({ javaScriptEnabled: false });
   const nj = await noJs.newPage();
   await nj.goto(base);
-  assert.equal(await nj.locator('#terminal-lines p').count(), 3);
+  assert.equal(await nj.locator('.about-chapter p').count(), 3);
   assert.ok(
     (await nj.locator('a[download]').getAttribute('href')).endsWith('_ES.pdf'),
   );
   await noJs.close();
   results.checks.push(
     'blocked storage',
-    'reduced motion full terminal',
+    'reduced motion full biography',
     'JS-disabled content and CV',
   );
   const snapshot = await page.locator('main').ariaSnapshot();
@@ -269,7 +270,11 @@ try {
       2,
     ),
   );
-  assert.equal(count, 0, 'Axe violations; see docs/qa/browser-results.json');
+  assert.equal(
+    count,
+    0,
+    'Axe violations; see test-results/browser-results.json',
+  );
 } finally {
   fs.writeFileSync(
     `${out}/browser-results.json`,

@@ -25,7 +25,6 @@ const experience = defineCollection({
     start: z.string(),
     end: z.string(),
     dateLabel: translated,
-    logo: z.string(),
     tech: z.array(z.string()),
     url: z.url().optional(),
     needsConfirmation: z.boolean(),

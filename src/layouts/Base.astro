@@ -69,5 +69,8 @@ const canonical = new URL(route(lang), Astro.site);
       {t.skip}
     </a>
     <slot />
+    <script>
+      import '../scripts/cursor';
+    </script>
   </body>
 </html>

@@ -16,37 +16,48 @@ const ordered = [...skills].sort(
 );
 ---
 
-<div class="grid items-start gap-8 md:grid-cols-[180px_1fr] md:gap-12">
-  <div
-    role="group"
-    aria-label={t.filterLabel}
-    class="flex gap-2 overflow-x-auto pb-2 md:sticky md:top-28 md:flex-col md:overflow-visible"
-  >
-    {categories.map((category, i) => (
-      <button
-        type="button"
-        data-filter={category}
-        aria-pressed={i === 0 ? 'true' : 'false'}
-        aria-controls="skills-grid"
-        class="min-h-11 shrink-0 rounded-full bg-surface px-5 py-2 text-left text-sm hover:bg-surface-2 aria-pressed:bg-accent aria-pressed:text-bg md:rounded-xl"
-      >
-        {t.filters[i]}
-      </button>
-    ))}
-  </div>
-  <div>
-    <ul
-      id="skills-grid"
-      class="grid grid-cols-[repeat(auto-fill,96px)] content-start justify-start gap-x-3 gap-y-6 sm:grid-cols-[repeat(auto-fill,minmax(110px,124px))]"
-      data-reveal
-    >
-      {ordered.map(({ data }) => (
-        <li
-          data-category={data.category}
-          class="flex flex-col items-center gap-3 rounded-2xl bg-surface px-2 py-5"
+<div class="skills-studio" data-skills-studio>
+  <div class="skills-controls">
+    <div role="group" aria-label={t.filterLabel} class="skills-selector">
+      {categories.map((category, i) => (
+        <button
+          type="button"
+          data-filter={category}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          aria-controls="skills-grid"
+          class="skill-filter"
         >
-          <Icon name={data.icon} size={29} />
-          <span class="text-center text-xs">{data.name[lang]}</span>
+          {t.filters[i]}
+        </button>
+      ))}
+    </div>
+    <div class="skill-readout">
+      <output data-skill-name aria-live="polite">
+        {ordered[0]?.data.name[lang]}
+      </output>
+      <p>
+        {lang === 'es'
+          ? 'Explora cada tecla con el cursor, el teclado o un toque.'
+          : 'Explore each key with your pointer, keyboard or a tap.'}
+      </p>
+    </div>
+  </div>
+  <div class="skills-keyboard">
+    <canvas class="skills-canvas" aria-hidden="true"></canvas>
+    <ul id="skills-grid" class="skills-constellation">
+      {ordered.map(({ data, id }) => (
+        <li data-category={data.category} data-skill={id} class="skill-item">
+          <button
+            type="button"
+            class="skill-key"
+            aria-label={data.name[lang]}
+            aria-pressed="false"
+          >
+            <span class="skill-symbol">
+              <Icon name={data.icon} size={44} />
+            </span>
+            <span class="text-center text-sm">{data.name[lang]}</span>
+          </button>
         </li>
       ))}
     </ul>
@@ -59,22 +70,5 @@ const ordered = [...skills].sort(
   </div>
 </div>
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const items = document.querySelectorAll<HTMLElement>('[data-category]');
-  buttons.forEach((button) =>
-    button.addEventListener('click', () => {
-      buttons.forEach((item) =>
-        item.setAttribute('aria-pressed', String(item === button)),
-      );
-      let count = 0;
-      items.forEach((item) => {
-        item.hidden =
-          button.dataset.filter !== 'all' &&
-          item.dataset.category !== button.dataset.filter;
-        if (!item.hidden) count++;
-      });
-      const status = document.querySelector<HTMLElement>('#skills-status')!;
-      status.textContent = `${count} ${status.dataset.label}`;
-    }),
-  );
+  import '../scripts/skills';
 </script>

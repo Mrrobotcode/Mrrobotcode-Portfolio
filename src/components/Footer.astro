@@ -1,75 +1,60 @@
 ---
+import { Icon } from 'astro-icon/components';
 import { ui, sections, type Lang } from '../i18n/ui';
 import { profile } from '../content/profile';
+import '../styles/footer.css';
 interface Props {
   lang: Lang;
 }
 const t = ui(Astro.props.lang);
-const year = new Intl.DateTimeFormat('en', {
-  year: 'numeric',
-  timeZone: 'America/Santo_Domingo',
-}).format(new Date());
 ---
 
-<footer class="mt-10 bg-surface py-14 md:py-16">
-  <div class="page-frame grid gap-10 sm:grid-cols-[1.3fr_1fr_1fr]">
-    <div>
-      <a
-        href="#sobre-mi"
-        class="inline-flex min-h-11 items-center text-2xl font-medium tracking-tight"
-      >
-        {t.name}.
+<footer class="folio-close">
+  <div class="page-frame folio-close__frame">
+    <div class="folio-close__identity">
+      <a class="folio-close__signature" href="#inicio">
+        mrrobotcode
       </a>
-      <p class="mt-3 text-xs text-muted">
-        © {year} {t.name}
-      </p>
-      <p class="mt-3 text-xs text-muted">
+      <a href={`mailto:${profile.email}`} class="folio-close__email">
+        {profile.email}
+        <Icon name="lucide:arrow-up-right" size={16} />
+      </a>
+    </div>
+    <div class="folio-close__socials">
+      <a href={profile.github} target="_blank" rel="noopener noreferrer">
+        GitHub
+        <Icon name="lucide:arrow-up-right" size={15} />
+      </a>
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+        LinkedIn
+        <Icon name="lucide:arrow-up-right" size={15} />
+      </a>
+    </div>
+    <nav class="folio-close__navigation" aria-label={t.explore}>
+      <ul class="folio-close__links">
+        {sections.map((id, i) => (
+          <li>
+            <a href={`#${id}`}>{t.nav[i]}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="folio-close__bottom">
+      <p>
         {t.credit}{' '}
         <a
           href={profile.credit}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex min-h-11 items-center underline"
+          class="folio-close__credit"
         >
           {t.creditName}
         </a>
       </p>
-    </div>
-    <div>
-      <h2 class="mb-3 text-sm font-medium">{t.socialHeading}</h2>
-      <ul class="text-sm text-muted">
-        {[
-          { href: profile.github, label: 'GitHub' },
-          { href: profile.linkedin, label: 'LinkedIn' },
-          { href: `mailto:${profile.email}`, label: t.emailLabel },
-        ].map((link) => (
-          <li>
-            <a
-              href={link.href}
-              target={link.href.startsWith('https') ? '_blank' : undefined}
-              rel="noopener noreferrer"
-              class="inline-flex min-h-11 items-center hover:text-ink hover:underline"
-            >
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-    <div>
-      <h2 class="mb-3 text-sm font-medium">{t.explore}</h2>
-      <ul class="text-sm text-muted">
-        {sections.map((id, i) => (
-          <li>
-            <a
-              href={`#${id}`}
-              class="inline-flex min-h-11 items-center hover:text-ink hover:underline"
-            >
-              {t.nav[i]}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <a href="#inicio" class="folio-close__return">
+        {t.backTop}
+        <Icon name="lucide:arrow-up" size={17} />
+      </a>
     </div>
   </div>
 </footer>

@@ -11,9 +11,7 @@ let busy = false;
 let lastAttempt = 0;
 try {
   lastAttempt = Number(sessionStorage.getItem('mrrobotcode.lastSend')) || 0;
-} catch {
-  /* In-memory limit still works. */
-}
+} catch {}
 const values = (): ContactValues =>
   Object.fromEntries(
     fields.map((name) => [
@@ -63,9 +61,7 @@ form.addEventListener('submit', async (event) => {
   lastAttempt = Date.now();
   try {
     sessionStorage.setItem('mrrobotcode.lastSend', String(lastAttempt));
-  } catch {
-    /* Optional persistence. */
-  }
+  } catch {}
   busy = true;
   button.disabled = true;
   form.setAttribute('aria-busy', 'true');

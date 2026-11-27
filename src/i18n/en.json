@@ -21,25 +21,13 @@
   "languageSwitch": "Switch to Spanish",
   "hello": "Hey, I’m",
   "alias": "mrrobotcode",
-  "role": "Backend",
-  "heroDescription": "Developer focused on creating innovative solutions with modern technologies.",
+  "heroDescription": "Backend developer focused on creating innovative solutions with modern technologies.",
   "location": "Dominican Republic",
-  "available": "Available for work",
   "cv": "Download CV",
-  "terminalTitle": "Windows PowerShell",
-  "terminalSystem": "Microsoft Windows [Version 10.0.19044.1234]",
-  "terminalCopyright": "(c) Microsoft Corporation. All rights reserved.",
-  "terminalCommand": "about_me.exe",
   "about": [
     "My name is José Mercedes, I'm 18 years old, I'm a simple guy, full of aspirations to fulfill and eager to learn and grow both as a person and as a developer.",
     "I've loved programming since I was a kid, and since then I've been longing to become a great developer, and although I still have a lot to learn, every day I strive to improve my skills and knowledge.",
     "I consider myself a self-taught person and my goal is to continue developing innovative projects that can have an impact wherever I find myself."
-  ],
-  "sectionSubtitles": [
-    "My professional journey",
-    "Recent work",
-    "Technologies I work with",
-    "Courses and certificates obtained"
   ],
   "viewCompany": "View company",
   "openGallery": "Open gallery",
@@ -84,7 +72,7 @@
     "noScript": "Enable JavaScript to send the form, or email me directly."
   },
   "aboutTopics": ["Who I am", "My journey", "What’s next"],
-  "replay": "Replay introduction",
-  "readAll": "Read all",
-  "captures": "screenshots"
+  "captures": "screenshots",
+  "backTop": "Back to top",
+  "aboutTitle": "Curiosity keeps me moving."
 }

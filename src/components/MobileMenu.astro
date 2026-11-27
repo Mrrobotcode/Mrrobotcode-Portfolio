@@ -17,7 +17,6 @@ const t = ui(lang);
   <div class="page-frame flex h-20 items-center justify-between">
     <a href="#sobre-mi" data-menu-link class="py-3 font-medium tracking-tight">
       {t.name}
-      <span class="text-muted">.</span>
     </a>
     <button
       type="button"
@@ -45,7 +44,7 @@ const t = ui(lang);
       ))}
     </nav>
     <div class="mt-10 flex items-center gap-4">
-      <ThemeToggle lang={lang} id="mobile-theme" />
+      <ThemeToggle lang={lang} id="mobile-theme" placement="above-start" />
       <LangToggle lang={lang} />
     </div>
   </div>

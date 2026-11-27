@@ -4,14 +4,15 @@ import { ui, type Lang } from '../i18n/ui';
 interface Props {
   lang: Lang;
   id: string;
+  placement?: 'below-end' | 'above-start';
 }
-const { lang, id } = Astro.props;
+const { lang, id, placement = 'below-end' } = Astro.props;
 const t = ui(lang);
 const options = ['light', 'dark', 'system'];
 const icons = ['sun', 'moon', 'monitor'];
 ---
 
-<div class="relative" data-theme-control>
+<div class="relative" data-theme-control data-theme-placement={placement}>
   <button
     class="icon-button"
     type="button"
@@ -30,7 +31,7 @@ const icons = ['sun', 'moon', 'monitor'];
   <div
     id={id}
     hidden
-    class="absolute top-full right-0 z-20 mt-2 min-w-40 rounded-2xl bg-surface-2 p-2"
+    class="theme-options absolute top-full right-0 z-20 mt-2 min-w-40 rounded-2xl bg-surface-2 p-2"
   >
     {options.map((value, i) => (
       <button
@@ -45,3 +46,16 @@ const icons = ['sun', 'moon', 'monitor'];
     ))}
   </div>
 </div>
+
+<style>
+  [data-theme-placement='above-start'] .theme-options {
+    top: auto;
+    right: auto;
+    bottom: calc(100% + 0.5rem);
+    left: 0;
+    max-width: calc(100vw - 3rem);
+    max-height: calc(100dvh - 6rem);
+    margin-top: 0;
+    overflow-y: auto;
+  }
+</style>

@@ -21,25 +21,13 @@
   "languageSwitch": "Cambiar a inglés",
   "hello": "Hey, soy",
   "alias": "mrrobotcode",
-  "role": "Backend",
-  "heroDescription": "Desarrollador especializado en crear soluciones innovadoras con tecnologías modernas.",
+  "heroDescription": "Desarrollador backend especializado en crear soluciones innovadoras con tecnologías modernas.",
   "location": "República Dominicana",
-  "available": "Disponible para trabajar",
   "cv": "Descargar CV",
-  "terminalTitle": "Windows PowerShell",
-  "terminalSystem": "Microsoft Windows [Version 10.0.19044.1234]",
-  "terminalCopyright": "(c) Microsoft Corporation. Todos los derechos reservados.",
-  "terminalCommand": "sobre_mi.exe",
   "about": [
     "Me llamo José Mercedes, tengo 18 años, soy un chico sencillo, lleno de aspiraciones por cumplir y con muchas ganas de aprender y crecer tanto como persona y desarrollador.",
     "Me ha encantado la programación desde pequeño, y desde entonces he estado anhelando en convertirme en un gran desarrollador, y aunque aún me falta mucho por aprender, cada día me esfuerzo por mejorar mis habilidades y conocimientos.",
     "Me considero una persona autodidacta y mi objetivo es seguir desarrollando proyectos innovadores que puedan tener un impacto en donde me encuentre."
-  ],
-  "sectionSubtitles": [
-    "Mi trayectoria profesional",
-    "Trabajos recientes",
-    "Tecnologías con las que trabajo",
-    "Cursos y certificados obtenidos"
   ],
   "viewCompany": "Ver empresa",
   "openGallery": "Ampliar galería",
@@ -84,7 +72,7 @@
     "noScript": "Para enviar el formulario, activa JavaScript o escríbeme por correo."
   },
   "aboutTopics": ["Quién soy", "Mi camino", "Lo que busco"],
-  "replay": "Repetir presentación",
-  "readAll": "Leer todo",
-  "captures": "capturas"
+  "captures": "capturas",
+  "backTop": "Volver arriba",
+  "aboutTitle": "La curiosidad me mueve."
 }

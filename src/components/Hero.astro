@@ -4,10 +4,8 @@ import { Icon } from 'astro-icon/components';
 import { asset } from '../assets/images';
 import { ui, type Lang } from '../i18n/ui';
 import { profile } from '../content/profile';
-import StatusBadge from './StatusBadge.astro';
 import SocialLinks from './SocialLinks.astro';
-import TerminalWindow from './TerminalWindow.astro';
-import TechIconField from './TechIconField.astro';
+import TechFlow from './TechFlow.astro';
 interface Props {
   lang: Lang;
 }
@@ -16,11 +14,10 @@ const t = ui(lang);
 ---
 
 <section
-  id="sobre-mi"
+  id="inicio"
   aria-labelledby="hero-title"
   class="relative isolate scroll-mt-24 overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28"
 >
-  <TechIconField />
   <div class="page-frame grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
     <div class="flex min-w-0 flex-col items-center text-center lg:items-start lg:text-left">
       <div class="mb-8 flex items-center gap-4">
@@ -34,9 +31,7 @@ const t = ui(lang);
           fetchpriority="high"
           class="size-[88px] rounded-full object-cover object-[50%_35%]"
         />
-        <StatusBadge lang={lang} />
       </div>
-      <p class="mb-4 font-mono text-sm text-muted">{t.role}</p>
       <h1
         id="hero-title"
         class="text-hero leading-[1.08] font-medium tracking-[-0.035em]"
@@ -44,7 +39,6 @@ const t = ui(lang);
         {t.hello}
         <br />
         <em class="font-serif font-normal tracking-normal">{t.alias}</em>
-        <span class="font-serif font-normal">.</span>
       </h1>
       <p class="mt-7 max-w-[43ch] text-base leading-[1.8] text-muted sm:text-lg">
         {t.heroDescription}
@@ -61,9 +55,6 @@ const t = ui(lang);
         <SocialLinks lang={lang} />
       </div>
     </div>
-    <TerminalWindow lang={lang} />
+    <TechFlow />
   </div>
 </section>
-<script>
-  import '../scripts/hero';
-</script>

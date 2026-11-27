@@ -1,0 +1,46 @@
+---
+import { Icon } from 'astro-icon/components';
+const technologies = [
+  ['javascript', 'devicon-plain:javascript'],
+  ['typescript', 'simple-icons:typescript'],
+  ['react', 'simple-icons:react'],
+  ['astro', 'simple-icons:astro'],
+  ['vue', 'simple-icons:vuedotjs'],
+  ['svelte', 'simple-icons:svelte'],
+  ['angular', 'simple-icons:angular'],
+  ['python', 'simple-icons:python'],
+  ['php', 'simple-icons:php'],
+  ['laravel', 'simple-icons:laravel'],
+  ['bootstrap', 'simple-icons:bootstrap'],
+  ['node', 'devicon-plain:nodejs'],
+  ['docker', 'devicon-plain:docker'],
+  ['git', 'devicon-plain:git'],
+  ['html', 'devicon-plain:html5'],
+  ['css', 'devicon-plain:css3'],
+  ['csharp', 'devicon-plain:csharp'],
+  ['postgresql', 'devicon-plain:postgresql'],
+  ['tailwind', 'simple-icons:tailwindcss'],
+  ['mysql', 'devicon-plain:mysql'],
+  ['figma', 'devicon-plain:figma'],
+  ['dotnet', 'devicon-plain:dot-net'],
+  ['supabase', 'devicon-plain:supabase'],
+  ['vscode', 'devicon-plain:vscode'],
+  ['visualstudio', 'devicon-plain:visualstudio'],
+  ['github', 'simple-icons:github'],
+  ['npm', 'devicon-plain:npm'],
+  ['linux', 'simple-icons:linux'],
+  ['intellij', 'devicon-plain:intellij'],
+  ['powershell', 'devicon-plain:powershell'],
+];
+---
+
+<div class="hero-tech-flow" data-tech-flow aria-hidden="true">
+  <canvas></canvas>
+  <div class="tech-flow-fallback">
+    {technologies.map(([name, icon]) => (
+      <span data-logo={name}>
+        <Icon name={icon!} size={38} />
+      </span>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,16 @@
+---
+const lines = Array.from({ length: 19 }, (_, i) => i * 70);
+---
+
+<div class="section-mesh" aria-hidden="true">
+  <svg viewBox="0 0 1260 840" fill="none" preserveAspectRatio="xMidYMid slice">
+    <g class="mesh-plane" stroke="currentColor" stroke-width="0.6">
+      {lines.map((x) => (
+        <path d={`M${x} -80 Q${x - 180} 420 ${x + 100} 920`} />
+      ))}
+      {lines.slice(0, 14).map((y) => (
+        <path d={`M-100 ${y} Q630 ${y - 170} 1360 ${y + 100}`} />
+      ))}
+    </g>
+  </svg>
+</div>

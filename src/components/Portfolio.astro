@@ -4,13 +4,14 @@ import { ui, type Lang } from '../i18n/ui';
 import { profile } from '../content/profile';
 import Header from './Header.astro';
 import Hero from './Hero.astro';
+import About from './About.astro';
 import Section from './Section.astro';
 import ExperienceItem from './ExperienceItem.astro';
-import ProjectCard from './ProjectCard.astro';
+import ProjectShowcase from './ProjectShowcase.astro';
 import SkillsFilter from './SkillsFilter.astro';
 import CertificateCard from './CertificateCard.astro';
 import ContactForm from './ContactForm.astro';
-import StatusBadge from './StatusBadge.astro';
+import Mesh from './Mesh.astro';
 import Footer from './Footer.astro';
 import Lightbox from './Lightbox.astro';
 interface Props {
@@ -27,98 +28,71 @@ const [experience, projects, skills, certificates] = await Promise.all([
 ---
 
 <Header lang={lang} />
-<main id="main">
-  <Hero lang={lang} />
-  <Section id="experiencia" title={t.nav[1]!} subtitle={t.sectionSubtitles[0]}>
-    <ol>
-      {experience
-        .sort((a, b) => a.data.order - b.data.order)
-        .map((entry) => (
-          <ExperienceItem entry={entry} lang={lang} />
-        ))}
-    </ol>
-  </Section>
-  <Section id="proyectos" title={t.nav[2]!} subtitle={t.sectionSubtitles[1]}>
-    <div class="grid items-start gap-6 sm:grid-cols-2">
-      {projects
-        .sort((a, b) => a.data.order - b.data.order)
-        .map((entry) => (
-          <ProjectCard entry={entry} lang={lang} skills={skills} />
-        ))}
-    </div>
-  </Section>
-  <Section id="habilidades" title={t.nav[3]!} subtitle={t.sectionSubtitles[2]}>
-    <SkillsFilter skills={skills} lang={lang} />
-  </Section>
-  <Section
-    id="certificaciones"
-    title={t.nav[4]!}
-    subtitle={t.sectionSubtitles[3]}
-  >
-    <div class="flex flex-wrap justify-start gap-6">
-      {certificates.map((entry) => (
-        <CertificateCard entry={entry} lang={lang} />
-      ))}
-    </div>
-  </Section>
-  <section
-    id="contacto"
-    aria-labelledby="contact-title"
-    class="page-frame scroll-mt-28 py-14 md:py-20"
-  >
-    <div class="grid items-start gap-10 lg:grid-cols-2 lg:gap-20">
-      <div data-reveal>
-        <p class="mb-6 text-sm text-muted">{t.nav[5]}</p>
-        <h2
-          id="contact-title"
-          class="text-section max-w-[15ch] leading-[1.2] font-medium tracking-[-0.03em]"
-        >
-          {t.contactHeading}{' '}
-          <span class="mt-3 block font-serif text-[1.2em] font-normal italic">
-            {t.contactAccent}
-          </span>
-        </h2>
-        <p class="mt-6 max-w-[38ch] text-muted">{t.contactIntro}</p>
-        <a
-          href={`mailto:${profile.email}`}
-          class="mt-5 inline-flex min-h-11 max-w-full items-center break-all text-sm underline sm:text-base"
-        >
-          {profile.email}
-        </a>
-        <div class="mt-7">
-          <StatusBadge lang={lang} />
+<div class="portfolio-world">
+  <Mesh />
+  <main id="main">
+    <Hero lang={lang} />
+    <About lang={lang} />
+    <div class="content-world">
+      <Section id="experiencia" title={t.nav[1]!}>
+        <ol>
+          {experience
+            .sort((a, b) => a.data.order - b.data.order)
+            .map((entry) => (
+              <ExperienceItem entry={entry} lang={lang} />
+            ))}
+        </ol>
+      </Section>
+      <Section id="proyectos" title={t.nav[2]!}>
+        <div class="project-exhibition">
+          {projects
+            .sort((a, b) => a.data.order - b.data.order)
+            .map((entry) => (
+              <ProjectShowcase entry={entry} lang={lang} skills={skills} />
+            ))}
         </div>
-      </div>
-      <ContactForm lang={lang} />
+      </Section>
+      <Section id="habilidades" title={t.nav[3]!}>
+        <SkillsFilter skills={skills} lang={lang} />
+      </Section>
+      <Section id="certificaciones" title={t.nav[4]!}>
+        <div class="flex flex-wrap justify-start gap-6">
+          {certificates.map((entry) => (
+            <CertificateCard entry={entry} lang={lang} />
+          ))}
+        </div>
+      </Section>
+      <section
+        id="contacto"
+        aria-labelledby="contact-title"
+        class="page-frame scroll-mt-28 py-14 md:py-20"
+      >
+        <div class="grid items-start gap-10 lg:grid-cols-2 lg:gap-20">
+          <div data-reveal>
+            <h2
+              id="contact-title"
+              class="text-section max-w-[15ch] leading-[1.2] font-medium tracking-[-0.03em]"
+            >
+              {t.contactHeading}
+            </h2>
+            <p class="mt-3 font-serif text-3xl italic">{t.contactAccent}</p>
+            <p class="mt-6 max-w-[38ch] text-muted">{t.contactIntro}</p>
+            <a
+              href={`mailto:${profile.email}`}
+              class="mt-5 inline-flex min-h-11 max-w-full items-center break-all text-sm underline sm:text-base"
+            >
+              {profile.email}
+            </a>
+          </div>
+          <ContactForm lang={lang} />
+        </div>
+      </section>
     </div>
-  </section>
-</main>
-<Footer lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</div>
+
 <Lightbox lang={lang} />
 <script>
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const reveal = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        if (!reduced.matches)
-          entry.target.animate(
-            [
-              { opacity: 0.65, transform: 'translateY(12px)' },
-              { opacity: 1, transform: 'translateY(0)' },
-            ],
-            { duration: 300, easing: 'cubic-bezier(0.16,1,0.3,1)' },
-          );
-        reveal.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.1 },
-  );
-  document
-    .querySelectorAll('[data-reveal]')
-    .forEach((element) => reveal.observe(element));
-  reduced.addEventListener('change', () => {
-    if (reduced.matches)
-      document.getAnimations().forEach((animation) => animation.cancel());
-  });
+  import '../scripts/motion';
 </script>

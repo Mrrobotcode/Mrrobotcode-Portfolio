@@ -1,4 +1,7 @@
 import { normalizeTheme, resolveTheme } from './policies';
+import { gsap } from 'gsap';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+gsap.registerPlugin(ScrollToPlugin);
 const root = document.documentElement;
 const media = matchMedia('(prefers-color-scheme: dark)');
 let preference = normalizeTheme(root.dataset.preference);
@@ -52,9 +55,7 @@ document
           preference = normalizeTheme(button.dataset.themeOption);
           try {
             localStorage.setItem('mrrobotcode.theme', preference);
-          } catch {
-            /* Storage is optional. */
-          }
+          } catch {}
           syncTheme();
           closeThemes();
           toggle.focus();
@@ -78,9 +79,7 @@ document
     link.addEventListener('click', () => {
       try {
         localStorage.setItem('mrrobotcode.language', link.dataset.language!);
-      } catch {
-        /* Navigation remains available. */
-      }
+      } catch {}
       link.hash = location.hash;
     });
   });
@@ -117,16 +116,46 @@ menu.addEventListener('close', () => {
   closeThemes();
   if (innerWidth < 1280) openButton.focus();
 });
-menu.querySelectorAll<HTMLAnchorElement>('[data-menu-link]').forEach((link) =>
-  link.addEventListener('click', () => {
-    menu.close();
-    const target = document.querySelector<HTMLElement>(link.hash);
-    if (target) {
+document.addEventListener('click', (event) => {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  )
+    return;
+  const link = (event.target as Element).closest<HTMLAnchorElement>(
+    'a[href^="#"]',
+  );
+  if (!link?.hash) return;
+  const target = document.getElementById(
+    decodeURIComponent(link.hash.slice(1)),
+  );
+  if (!target) return;
+  event.preventDefault();
+  if (menu.open) menu.close();
+  history.pushState(null, '', link.hash);
+  gsap.killTweensOf(window);
+  const previousBehavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';
+  const restoreBehavior = () => {
+    root.style.scrollBehavior = previousBehavior;
+  };
+  gsap.to(window, {
+    scrollTo: { y: target, offsetY: 96, autoKill: true },
+    duration: reduced.matches ? 0 : 0.9,
+    ease: 'power3.inOut',
+    overwrite: 'auto',
+    onInterrupt: restoreBehavior,
+    onComplete: () => {
+      restoreBehavior();
       target.tabIndex = -1;
       target.focus({ preventScroll: true });
-    }
-  }),
-);
+    },
+  });
+});
 matchMedia('(min-width: 1280px)').addEventListener('change', (event) => {
   if (event.matches && menu.open) menu.close();
 });
@@ -152,5 +181,5 @@ const observer = new IntersectionObserver(
   { rootMargin: '-20% 0px -55% 0px', threshold: 0 },
 );
 document
-  .querySelectorAll('main > section[id]')
+  .querySelectorAll('main section[id]')
   .forEach((section) => observer.observe(section));

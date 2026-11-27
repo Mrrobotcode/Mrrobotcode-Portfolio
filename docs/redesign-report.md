@@ -1,5 +1,7 @@
 # Reporte de rediseño
 
+Revisión posterior solicitada el 31 de octubre de 2026: legacy, terminal, disponibilidad y assets sin uso eliminados; biografía abierta con robot GSAP, iconos aleatorios, malla de scroll, cards integradas y superficies oscuras diferenciadas. Tipografía del hero y cargo reducida, logo sin punto y footer con Explorar en dos columnas. Las métricas de abajo corresponden a la migración anterior; los resultados actuales se generan en test-results/. Esta documentación se conserva por decisión explícita del usuario.
+
 ## Resultado
 
 Migración local a Astro 7.4.4, Tailwind 4 vía plugin oficial de Vite y TypeScript estricto. Rutas estáticas ES/EN, fuentes autohospedadas, iconos SVG locales de Iconify y colecciones Zod. Canonical confirmado por el usuario: https://mrrobotcode.dev. Rama redesign/astro-tailwind. No se ha publicado ni enviado correo real.

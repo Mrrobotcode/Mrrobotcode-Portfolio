@@ -15,16 +15,17 @@ const t = ui(lang);
   class="fixed inset-x-0 top-0 z-40 border-b border-transparent bg-bg/90 backdrop-blur-md data-[scrolled=true]:border-border"
 >
   <div class="page-frame flex h-20 items-center justify-between gap-5">
-    <a
-      href="#sobre-mi"
-      class="flex shrink-0 items-center gap-2 py-3 text-sm font-semibold tracking-tight"
-    >
-      <span class="font-mono text-muted" aria-hidden="true">
-        &lt;/&gt;
-      </span>
-      {t.name}
-      <span class="text-muted">.</span>
-    </a>
+    <div class="flex items-center gap-3">
+      <a
+        href="#inicio"
+        class="flex shrink-0 items-center gap-2 py-3 text-sm font-semibold tracking-tight"
+      >
+        <span class="text-muted" aria-hidden="true">
+          &lt;/&gt;
+        </span>
+        {t.name}
+      </a>
+    </div>
     <nav
       class="hidden items-center gap-1 rounded-2xl bg-surface p-1 xl:flex"
       aria-label={t.navigation}
@@ -33,7 +34,7 @@ const t = ui(lang);
         <a
           data-section-link
           href={`#${id}`}
-          class="inline-flex min-h-11 items-center rounded-xl px-3 text-xs text-muted hover:text-ink aria-[current=location]:bg-surface-2 aria-[current=location]:text-ink"
+          class="inline-flex min-h-11 items-center rounded-xl px-3 text-sm text-muted hover:text-ink aria-[current=location]:bg-surface-2 aria-[current=location]:text-ink"
         >
           {t.nav[i]}
         </a>

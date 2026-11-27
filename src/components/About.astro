@@ -1,0 +1,28 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+}
+const t = ui(Astro.props.lang);
+---
+
+<section
+  id="sobre-mi"
+  aria-labelledby="about-heading"
+  class="page-frame about-section scroll-mt-28"
+>
+  <div class="about-folio">
+    <div class="about-introduction" data-reveal>
+      <h2 id="about-heading">{t.nav[0]}</h2>
+      <p class="about-title">{t.aboutTitle}</p>
+      <span class="about-signature">José Mercedes</span>
+    </div>
+    <div class="about-story">
+      {t.about.map((text) => (
+        <div class="about-chapter">
+          <p>{text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
