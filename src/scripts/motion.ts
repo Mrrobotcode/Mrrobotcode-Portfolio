@@ -7,21 +7,13 @@ const motion = gsap.matchMedia();
 const flowHost = document.querySelector<HTMLElement>('[data-tech-flow]')!;
 let disposeFlow: (() => void) | undefined;
 let disposed = false;
-const loader = new IntersectionObserver(
-  (entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    loader.disconnect();
-    import('./tech-flow')
-      .then(({ mountTechFlow }) => {
-        if (!disposed) disposeFlow = mountTechFlow(flowHost);
-      })
-      .catch(() => {
-        flowHost.dataset.renderer = 'fallback';
-      });
-  },
-  { rootMargin: '150px' },
-);
-loader.observe(flowHost);
+import('./tech-flow')
+  .then(({ mountTechFlow }) => {
+    if (!disposed) disposeFlow = mountTechFlow(flowHost);
+  })
+  .catch(() => {
+    flowHost.dataset.renderer = 'fallback';
+  });
 motion.add('(prefers-reduced-motion: no-preference)', (context) => {
   gsap.from('.about-chapter', {
     y: 16,
@@ -130,7 +122,6 @@ motion.add(
 if (import.meta.hot)
   import.meta.hot.dispose(() => {
     disposed = true;
-    loader.disconnect();
     disposeFlow?.();
     motion.revert();
   });

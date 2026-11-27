@@ -17,7 +17,8 @@
     "test:browser": "node tests/browser.mjs",
     "test:motion": "node tests/motion.mjs",
     "test:mobile-theme": "node tests/mobile-theme.mjs",
-    "test:interactions": "node tests/interactions.mjs"
+    "test:interactions": "node tests/interactions.mjs",
+    "test:rendering": "node tests/rendering.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

@@ -157,6 +157,9 @@
 [data-renderer='three'] .tech-flow-fallback {
   visibility: hidden;
 }
+.js .hero-tech-flow:not([data-renderer='fallback']) .tech-flow-fallback {
+  visibility: hidden;
+}
 .about-section {
   padding-block: 56px 80px;
 }
@@ -422,6 +425,9 @@
   transform: translate(4px, -4px);
 }
 @media (max-width: 1023px) {
+  .about-section {
+    padding-top: 32px;
+  }
   .hero-tech-flow {
     height: 300px;
     max-width: 620px;
@@ -449,7 +455,7 @@
     height: 260px;
   }
   .about-section {
-    padding-block: 32px 48px;
+    padding-block: 24px 48px;
   }
   .about-folio {
     display: block;
@@ -571,12 +577,15 @@
 }
 .skills-selector {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface);
 }
 .skill-filter {
   min-height: 48px;
-  padding: 10px 2px;
+  padding: 10px 14px;
+  border-radius: 10px;
   text-align: left;
   font-size: 18px;
   color: var(--muted);
@@ -585,7 +594,7 @@
 }
 .skill-filter[aria-pressed='true'] {
   color: var(--text);
-  text-decoration-line: underline;
+  background: var(--surface-2);
   font-weight: 500;
 }
 .skill-readout {
@@ -643,8 +652,16 @@
   width: 52px;
   height: 52px;
 }
+.js [data-skills-studio]:not([data-renderer='fallback']) .skills-keyboard,
 [data-renderer='three'] .skills-keyboard {
-  height: clamp(390px, 36vw, 510px);
+  height: clamp(420px, 42vw, 520px);
+}
+.js
+  [data-skills-studio]:not([data-renderer='three']):not(
+    [data-renderer='fallback']
+  )
+  .skills-constellation {
+  visibility: hidden;
 }
 [data-renderer='three'] .skills-canvas {
   opacity: 1;
@@ -685,15 +702,19 @@
   }
   .skills-selector {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: minmax(0, 0.85fr) repeat(2, minmax(0, 1.2fr)) minmax(
+        0,
+        0.85fr
+      );
     width: 100%;
   }
   .skills-controls {
     display: block;
   }
   .skill-filter {
-    font-size: 18px;
+    font-size: 16px;
+    padding: 8px 2px;
+    min-height: 44px;
     text-align: center;
   }
   .skill-readout {
@@ -711,8 +732,9 @@
     font-size: 13px;
     max-width: 22ch;
   }
+  .js [data-skills-studio]:not([data-renderer='fallback']) .skills-keyboard,
   [data-renderer='three'] .skills-keyboard {
-    height: 340px;
+    height: 380px;
   }
 }
 .cursor-halo,

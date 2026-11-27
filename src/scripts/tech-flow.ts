@@ -17,7 +17,6 @@ export function mountTechFlow(host: HTMLElement) {
     host.dataset.renderer = 'fallback';
     return () => {};
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.4));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
@@ -151,7 +150,16 @@ export function mountTechFlow(host: HTMLElement) {
     speedTo(1);
   };
   const resize = new ResizeObserver(() => {
-    renderer.setSize(host.clientWidth, host.clientHeight, false);
+    const width = host.clientWidth,
+      height = host.clientHeight;
+    const pixelRatio = Math.min(
+      devicePixelRatio,
+      3,
+      Math.sqrt(2_500_000 / (width * height)),
+    );
+    if (renderer.getPixelRatio() !== pixelRatio)
+      renderer.setPixelRatio(pixelRatio);
+    renderer.setSize(width, height, false);
     camera.aspect = host.clientWidth / host.clientHeight;
     camera.position.z = logoCameraDistance(camera.aspect, logoRadius);
     camera.updateProjectionMatrix();

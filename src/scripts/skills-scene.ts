@@ -18,7 +18,6 @@ export function mountSkills(host: HTMLElement) {
     host.dataset.renderer = 'fallback';
     return () => {};
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.15));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.95;
@@ -113,6 +112,7 @@ export function mountSkills(host: HTMLElement) {
     lost = false;
   let stageWidth = stage.clientWidth,
     stageHeight = stage.clientHeight;
+  let initialized = false;
   const setActive = (item: (typeof entries)[number]) => {
     readout.textContent = item.button.getAttribute('aria-label');
     entries.forEach((entry) =>
@@ -203,12 +203,19 @@ export function mountSkills(host: HTMLElement) {
           horizontal = Math.max(horizontal, Math.abs(screen.x));
           vertical = Math.max(vertical, Math.abs(screen.y));
         }
-    const extent = Math.max(vertical, horizontal / aspect) * 1.1;
+    const extent = Math.max(vertical, horizontal / aspect) * 1.08;
     camera.left = -extent * aspect;
     camera.right = extent * aspect;
     camera.top = extent;
     camera.bottom = -extent;
     camera.updateProjectionMatrix();
+    const pixelRatio = Math.min(
+      devicePixelRatio,
+      3,
+      Math.sqrt(2_500_000 / (width * height)),
+    );
+    if (renderer.getPixelRatio() !== pixelRatio)
+      renderer.setPixelRatio(pixelRatio);
     renderer.setSize(width, height, false);
     plate.scale.set(columns * 1.14 + 0.4, 1, rows * 1.14 + 0.4);
     entries.forEach((item) => {
@@ -221,8 +228,8 @@ export function mountSkills(host: HTMLElement) {
         Object.assign(item.pose, {
           x,
           z,
-          y: reduced.matches ? 0 : 0.3,
-          scale: reduced.matches ? 1 : 0.7,
+          y: reduced.matches || !initialized ? 0 : 0.3,
+          scale: reduced.matches || !initialized ? 1 : 0.7,
         });
       gsap.to(item.pose, {
         x,
@@ -230,8 +237,8 @@ export function mountSkills(host: HTMLElement) {
         y: 0,
         scale: 1,
         relief: 1,
-        duration: reduced.matches ? 0 : 0.65,
-        delay: reduced.matches ? 0 : index * 0.012,
+        duration: reduced.matches || !initialized ? 0 : 0.65,
+        delay: reduced.matches || !initialized ? 0 : index * 0.012,
         ease: 'expo.out',
         overwrite: true,
         onUpdate: requestDraw,
@@ -246,6 +253,7 @@ export function mountSkills(host: HTMLElement) {
       ) ?? shown[0];
     if (active) setActive(active);
     draw();
+    initialized = true;
   };
   const tiltX = gsap.quickTo(board.rotation, 'x', {
     duration: 0.3,

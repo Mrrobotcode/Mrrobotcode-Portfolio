@@ -16,6 +16,7 @@ const canonical = new URL(route(lang), Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
       (() => {
+        document.documentElement.classList.add('js');
         let theme = 'system';
         try {
           const saved =

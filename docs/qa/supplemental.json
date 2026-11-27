@@ -1,8 +1,0 @@
-{
-  "aboutChapters": true,
-  "readAll": true,
-  "mockedEmailError": true,
-  "retryEnabled": true,
-  "cooldown": true,
-  "realMessagesSent": 0
-}

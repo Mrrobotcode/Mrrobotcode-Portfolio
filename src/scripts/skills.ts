@@ -7,21 +7,13 @@ const items = [...studio.querySelectorAll<HTMLElement>('[data-category]')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let dispose: (() => void) | undefined;
 let disposed = false;
-const loader = new IntersectionObserver(
-  (entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    loader.disconnect();
-    import('./skills-scene')
-      .then(({ mountSkills }) => {
-        if (!disposed) dispose = mountSkills(studio);
-      })
-      .catch(() => {
-        studio.dataset.renderer = 'fallback';
-      });
-  },
-  { rootMargin: '150px' },
-);
-loader.observe(studio);
+import('./skills-scene')
+  .then(({ mountSkills }) => {
+    if (!disposed) dispose = mountSkills(studio);
+  })
+  .catch(() => {
+    studio.dataset.renderer = 'fallback';
+  });
 items.forEach((item) => {
   const button = item.querySelector<HTMLButtonElement>('.skill-key')!;
   button.addEventListener('click', () => {
@@ -71,6 +63,5 @@ buttons.forEach((button) =>
 if (import.meta.hot)
   import.meta.hot.dispose(() => {
     disposed = true;
-    loader.disconnect();
     dispose?.();
   });
